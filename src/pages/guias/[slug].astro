@@ -1,0 +1,58 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { guides } from '~/data/gaming';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({
+    params: { slug: guide.slug },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const metadata = {
+  title: guide.title,
+  description: guide.excerpt,
+  openGraph: { type: 'article' },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.excerpt,
+  datePublished: guide.date,
+  author: { '@type': 'Organization', name: 'GamingToolkit' },
+  publisher: { '@type': 'Organization', name: 'GamingToolkit' },
+};
+---
+
+<Layout metadata={metadata}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article class="px-4 py-14 sm:px-6">
+    <div class="mx-auto max-w-3xl">
+      <p class="font-bold uppercase tracking-wide text-primary">{guide.category} · {guide.readTime}</p>
+      <h1 class="mt-2 text-4xl font-black leading-tight text-white sm:text-5xl">{guide.title}</h1>
+      <p class="mt-5 text-lg leading-8 text-neutral-400">{guide.excerpt}</p>
+
+      <div class="prose prose-invert mt-10 max-w-none prose-headings:font-black prose-a:text-violet-200">
+        <h2>Enfoque recomendado</h2>
+        <p>
+          Esta guia esta preparada como base editorial para GamingToolkit. Antes de publicarla de forma definitiva, conviene completarla con capturas propias, pruebas reales y enlaces oficiales actualizados.
+        </p>
+        <h2>Pasos principales</h2>
+        <ul>
+          <li>Define el objetivo: rendimiento, seguridad, streaming, comunicacion o mantenimiento.</li>
+          <li>Instala herramientas desde fuentes oficiales y evita paquetes de terceros no verificados.</li>
+          <li>Comprueba compatibilidad con tu sistema operativo y hardware.</li>
+          <li>Prueba cambios de uno en uno para entender que mejora y que no.</li>
+          <li>Documenta ajustes importantes para poder revertirlos.</li>
+        </ul>
+        <h2>Buenas practicas</h2>
+        <p>
+          Evita recomendaciones absolutas. El rendimiento y la estabilidad dependen del equipo, drivers, temperatura, red, juego y configuracion. GamingToolkit debe ayudar a comparar con criterio.
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>

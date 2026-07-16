@@ -1,0 +1,34 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import { comparisons } from '~/data/gaming';
+
+const metadata = {
+  title: 'Comparativas de herramientas gaming',
+  description: 'Comparativas editoriales para elegir software, streaming y utilidades gaming.',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="border-b border-white/10 bg-neutral-950 px-4 py-14 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-bold uppercase tracking-wide text-primary">Comparativas</p>
+      <h1 class="mt-2 text-4xl font-black text-white sm:text-5xl">Compara antes de instalar o pagar</h1>
+      <p class="mt-4 max-w-3xl text-lg leading-8 text-neutral-400">Analisis claros para decidir segun tu equipo, flujo de trabajo y presupuesto.</p>
+    </div>
+  </section>
+  <section class="px-4 py-12 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-5 md:grid-cols-2">
+      {comparisons.map((comparison) => (
+        <a class="rounded-md border border-white/10 bg-neutral-900/70 p-6 transition hover:border-violet-300/40" href={`/comparativas/${comparison.slug}`}>
+          <h2 class="text-2xl font-black text-white">{comparison.title}</h2>
+          <p class="mt-3 leading-7 text-neutral-400">{comparison.excerpt}</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {comparison.tools.map((tool) => <span class="rounded bg-white/10 px-2 py-1 text-xs font-bold text-neutral-200">{tool}</span>)}
+          </div>
+          <span class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-violet-200">Ver comparativa <Icon name="tabler:arrow-right" class="h-4 w-4" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

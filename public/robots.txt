@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://GamingToolkit.com/sitemap-index.xml

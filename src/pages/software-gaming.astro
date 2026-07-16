@@ -1,0 +1,35 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import { categories, tools } from '~/data/gaming';
+
+const softwareTools = tools.filter((tool) => ['optimizacion', 'streaming', 'comunicacion', 'monitoreo', 'personalizacion'].includes(tool.category));
+const metadata = {
+  title: 'Software gaming para PC',
+  description: 'Aplicaciones esenciales para gamers: streaming, comunicacion, monitoreo, optimizacion y personalizacion.',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="border-b border-white/10 bg-neutral-950 px-4 py-14 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-bold uppercase tracking-wide text-primary">Software gaming</p>
+      <h1 class="mt-2 text-4xl font-black tracking-normal text-white sm:text-5xl">Aplicaciones esenciales para una PC gamer</h1>
+      <p class="mt-4 max-w-3xl text-lg leading-8 text-neutral-400">
+        Selecciona utilidades para comunicarte, medir rendimiento, grabar, transmitir y personalizar tu entorno de juego.
+      </p>
+    </div>
+  </section>
+  <section class="px-4 py-12 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {softwareTools.map((tool) => (
+        <a class="rounded-md border border-white/10 bg-neutral-900/70 p-5 transition hover:border-violet-300/40" href={`/herramientas/${tool.slug}`}>
+          <p class="text-sm font-bold text-primary">{categories.find((category) => category.slug === tool.category)?.name}</p>
+          <h2 class="mt-2 text-2xl font-black text-white">{tool.name}</h2>
+          <p class="mt-3 text-sm leading-6 text-neutral-400">{tool.description}</p>
+          <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-violet-200">Ver ficha <Icon name="tabler:arrow-right" class="h-4 w-4" /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,21 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { tools } from '~/data/gaming';
+
+const metadata = { title: 'Software gaming', description: 'Ruta compatible hacia el catalogo de herramientas gaming.' };
+---
+
+<Layout metadata={metadata}>
+  <section class="px-4 py-16 sm:px-6">
+    <div class="mx-auto max-w-4xl rounded-md border border-white/10 bg-neutral-900/70 p-8 text-center">
+      <p class="font-bold uppercase tracking-wide text-primary">Software gaming</p>
+      <h1 class="mt-2 text-4xl font-black text-white">El catalogo esta en Herramientas</h1>
+      <p class="mt-4 text-neutral-400">
+        Explora {tools.length} herramientas organizadas por categoria, licencia y sistema operativo.
+      </p>
+      <a class="mt-6 inline-flex rounded-md bg-primary px-6 py-4 font-black text-neutral-950 hover:bg-secondary" href="/herramientas">
+        Abrir catalogo
+      </a>
+    </div>
+  </section>
+</Layout>

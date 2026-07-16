@@ -1,0 +1,50 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { comparisons } from '~/data/gaming';
+
+export function getStaticPaths() {
+  return comparisons.map((comparison) => ({
+    params: { slug: comparison.slug },
+    props: { comparison },
+  }));
+}
+
+const { comparison } = Astro.props;
+const metadata = {
+  title: comparison.title,
+  description: comparison.excerpt,
+  openGraph: { type: 'article' },
+};
+---
+
+<Layout metadata={metadata}>
+  <article class="px-4 py-14 sm:px-6">
+    <div class="mx-auto max-w-4xl">
+      <p class="font-bold uppercase tracking-wide text-primary">Comparativa</p>
+      <h1 class="mt-2 text-4xl font-black text-white sm:text-5xl">{comparison.title}</h1>
+      <p class="mt-5 text-lg leading-8 text-neutral-400">{comparison.excerpt}</p>
+      <div class="mt-8 grid gap-4 md:grid-cols-2">
+        {comparison.tools.map((tool) => (
+          <div class="rounded-md border border-white/10 bg-neutral-900/70 p-5">
+            <h2 class="text-2xl font-black text-white">{tool}</h2>
+            <p class="mt-3 leading-7 text-neutral-400">Evalua compatibilidad, coste, facilidad de uso, soporte, privacidad, rendimiento y mantenimiento antes de elegir.</p>
+          </div>
+        ))}
+      </div>
+      <div class="prose prose-invert mt-10 max-w-none">
+        <h2>Como decidir</h2>
+        <p>
+          La mejor opcion depende del tipo de usuario. Un streamer principiante puede valorar facilidad de uso; un creador avanzado puede priorizar control, plugins y portabilidad.
+        </p>
+        <h2>Criterios recomendados</h2>
+        <ul>
+          <li>Compatibilidad con tu sistema y hardware.</li>
+          <li>Coste total, tipo de licencia y limites de uso.</li>
+          <li>Impacto en rendimiento y estabilidad.</li>
+          <li>Privacidad, seguridad y transparencia del proveedor.</li>
+          <li>Documentacion, comunidad y soporte disponible.</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+</Layout>
