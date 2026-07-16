@@ -1,7 +1,7 @@
 ---
 import '~/assets/styles/tailwind.css';
 
-import { I18N } from 'astrowind:config';
+import { I18N, SITE } from 'astrowind:config';
 
 import CommonMeta from '~/components/common/CommonMeta.astro';
 import Favicons from '~/components/Favicons.astro';
@@ -23,6 +23,8 @@ export interface Props {
 
 const { metadata = {} } = Astro.props;
 const { language, textDirection } = I18N;
+const siteBase = SITE.base && SITE.base !== '/' ? SITE.base.replace(/\/$/, '') : '';
+const languageScriptSrc = `${siteBase}/scripts/site-language.js`;
 ---
 
 <!doctype html>
@@ -46,6 +48,23 @@ const { language, textDirection } = I18N;
     <slot />
 
     <BasicScripts />
-    <script is:inline src="/scripts/site-language.js"></script>
+    <script define:vars={{ siteBase }} is:inline>
+      const applySiteBaseToLinks = () => {
+        if (!siteBase) return;
+
+        document.querySelectorAll('a[href^="/"], form[action^="/"]').forEach((element) => {
+          const attribute = element.tagName === 'FORM' ? 'action' : 'href';
+          const value = element.getAttribute(attribute);
+
+          if (!value || value === '/' || value.startsWith(`${siteBase}/`) || value === siteBase) return;
+
+          element.setAttribute(attribute, `${siteBase}${value}`);
+        });
+      };
+
+      applySiteBaseToLinks();
+      document.addEventListener('astro:after-swap', applySiteBaseToLinks);
+    </script>
+    <script is:inline src={languageScriptSrc}></script>
   </body>
 </html>
