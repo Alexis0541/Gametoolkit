@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="GamingToolkit">
   <defs>
     <linearGradient id="g" x1="18" x2="78" y1="14" y2="84" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#2f6f4e"/>
-      <stop offset=".52" stop-color="#e85d3f"/>
-      <stop offset="1" stop-color="#bc7726"/>
+      <stop stop-color="#72ffa8"/>
+      <stop offset=".52" stop-color="#22efae"/>
+      <stop offset="1" stop-color="#14b8a6"/>
     </linearGradient>
   </defs>
-  <rect width="96" height="96" rx="22" fill="#fffaf1"/>
-  <path d="M48 9 81 22v25c0 21-13 35-33 42-20-7-33-21-33-42V22L48 9Z" fill="#f7f3ea" stroke="url(#g)" stroke-width="4"/>
+  <rect width="96" height="96" rx="22" fill="#122236"/>
+  <path d="M48 9 81 22v25c0 21-13 35-33 42-20-7-33-21-33-42V22L48 9Z" fill="#102034" stroke="url(#g)" stroke-width="4"/>
   <path d="M31 39h12l5-9 5 9h12v12H53l-5 9-5-9H31V39Z" fill="url(#g)"/>
-  <path d="M33 67h30" stroke="#28342b" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  <path d="M33 67h30" stroke="#eefbf5" stroke-width="5" stroke-linecap="round" opacity=".9"/>
 </svg>

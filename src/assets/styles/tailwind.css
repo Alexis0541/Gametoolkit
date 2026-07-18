@@ -5,31 +5,31 @@
 @theme {
   --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif;
-  --color-primary: rgb(47 111 78);
-  --color-secondary: rgb(232 93 63);
-  --color-accent: rgb(188 119 38);
-  --color-page: rgb(247 243 234);
+  --color-primary: rgb(34 239 174);
+  --color-secondary: rgb(114 255 168);
+  --color-accent: rgb(20 184 166);
+  --color-page: rgb(18 31 46);
 }
 
 :root {
-  color-scheme: light;
-  --gt-bg: #f7f3ea;
-  --gt-bg-soft: #eee5d6;
-  --gt-surface: #fffaf1;
-  --gt-surface-elevated: #f2eadc;
-  --gt-border: rgba(69, 81, 64, 0.18);
-  --gt-text: #28342b;
-  --gt-muted: #657367;
-  --gt-primary: #2f6f4e;
-  --gt-primary-hover: #255c40;
-  --gt-accent: #e85d3f;
-  --gt-secondary: #bc7726;
-  --gt-success: #3a7d44;
-  --gt-warning: #bc7726;
-  --gt-error: #b94732;
-  --gt-info: #4f7d5c;
-  --gt-focus: #e85d3f;
-  --gt-disabled: #a99d8b;
+  color-scheme: dark;
+  --gt-bg: #101d2b;
+  --gt-bg-soft: #142439;
+  --gt-surface: rgba(17, 31, 46, 0.84);
+  --gt-surface-elevated: rgba(22, 40, 59, 0.9);
+  --gt-border: rgba(112, 255, 180, 0.24);
+  --gt-text: #eefbf5;
+  --gt-muted: #bdd2ca;
+  --gt-primary: #22efae;
+  --gt-primary-hover: #72ffa8;
+  --gt-accent: #14b8a6;
+  --gt-secondary: #72ffa8;
+  --gt-success: #72ffa8;
+  --gt-warning: #f2cf69;
+  --gt-error: #ff7d6d;
+  --gt-info: #22efae;
+  --gt-focus: #72ffa8;
+  --gt-disabled: #6f837d;
 }
 
 html {
@@ -38,7 +38,11 @@ html {
 }
 
 body {
-  background: linear-gradient(180deg, #f7f3ea 0%, #eee5d6 100%);
+  background:
+    linear-gradient(180deg, rgba(13, 27, 43, 0.84), rgba(12, 24, 38, 0.9)),
+    url("/Gametoolkit/gaming-pattern-bg.png") center top / 980px auto fixed,
+    url("/gaming-pattern-bg.png") center top / 980px auto fixed,
+    #101d2b;
   color: var(--gt-text);
   font-family: var(--font-sans);
 }
@@ -57,29 +61,31 @@ a {
 }
 
 .prose :where(h1, h2, h3) {
-  color: #28342b;
+  color: #f4fff9;
   letter-spacing: 0;
 }
 
 .prose :where(p, li) {
-  color: #4f5f54;
+  color: #d5e7df;
   line-height: 1.8;
 }
 
 .prose :where(a) {
-  color: #2f6f4e;
+  color: #72ffa8;
 }
 
 .gt-card {
   border: 1px solid var(--gt-border);
-  background: color-mix(in srgb, var(--gt-surface) 94%, transparent);
+  background: linear-gradient(180deg, rgba(18, 33, 49, 0.9), rgba(14, 27, 42, 0.82));
   border-radius: 0.75rem;
-  box-shadow: 0 18px 45px rgba(69, 81, 64, 0.08);
+  box-shadow: 0 24px 70px rgba(5, 13, 24, 0.32);
+  backdrop-filter: blur(14px);
 }
 
 .gt-band {
   border-block: 1px solid var(--gt-border);
-  background: #eee5d6;
+  background: linear-gradient(180deg, rgba(13, 30, 47, 0.78), rgba(12, 26, 41, 0.72));
+  backdrop-filter: blur(10px);
 }
 
 .gt-photo {
@@ -87,7 +93,7 @@ a {
   overflow: hidden;
   border-radius: 0.75rem;
   border: 1px solid var(--gt-border);
-  background: #d8cbb8;
+  background: #0f2234;
 }
 
 .gt-photo img {
@@ -106,35 +112,43 @@ a {
 
 .gt-quote {
   border-left: 4px solid var(--gt-accent);
-  background: #fffaf1;
+  background: rgba(18, 33, 49, 0.9);
 }
 
 .bg-page,
 .bg-slate-950,
 .bg-slate-900 {
-  background-color: var(--gt-bg) !important;
+  background-color: rgba(15, 29, 45, 0.82) !important;
 }
 
 .bg-slate-950\/80,
 .bg-slate-950\/92 {
-  background-color: rgba(247, 243, 234, 0.94) !important;
+  background-color: rgba(15, 29, 45, 0.9) !important;
+  backdrop-filter: blur(16px);
 }
 
 .bg-white\/\[0\.03\],
 .bg-white\/\[0\.04\],
 .bg-white\/\[0\.06\] {
-  background-color: rgba(47, 111, 78, 0.08) !important;
+  background-color: rgba(34, 239, 174, 0.1) !important;
+}
+
+.bg-white {
+  background-color: var(--gt-primary) !important;
 }
 
 .text-white,
 .text-slate-100,
-.text-slate-200,
-.text-slate-950 {
+.text-slate-200 {
   color: var(--gt-text) !important;
 }
 
+.text-slate-950 {
+  color: #102034 !important;
+}
+
 .text-slate-300 {
-  color: #4f5f54 !important;
+  color: #d5e7df !important;
 }
 
 .text-slate-400,
@@ -149,12 +163,12 @@ a {
 }
 
 .bg-sky-300 {
-  background-color: var(--gt-accent) !important;
-  color: #fffaf1 !important;
+  background-color: var(--gt-primary) !important;
+  color: #102034 !important;
 }
 
 .hover\:bg-sky-200:hover {
-  background-color: #d94e34 !important;
+  background-color: var(--gt-primary-hover) !important;
 }
 
 .border-white\/10,
@@ -163,7 +177,7 @@ a {
 }
 
 .hover\:border-sky-300\/40:hover {
-  border-color: rgba(232, 93, 63, 0.65) !important;
+  border-color: rgba(114, 255, 168, 0.68) !important;
 }
 
 .hover\:text-sky-200:hover,
@@ -176,7 +190,7 @@ a {
 }
 
 .focus\:text-slate-950:focus {
-  color: #fffaf1 !important;
+  color: #102034 !important;
 }
 
 .focus\:ring-sky-300:focus {
@@ -184,21 +198,21 @@ a {
 }
 
 .prose-invert {
-  --tw-prose-body: #4f5f54;
-  --tw-prose-headings: #28342b;
-  --tw-prose-links: #2f6f4e;
-  --tw-prose-bold: #28342b;
-  --tw-prose-counters: #657367;
-  --tw-prose-bullets: #bc7726;
-  --tw-prose-hr: rgba(69, 81, 64, 0.18);
-  --tw-prose-quotes: #28342b;
-  --tw-prose-quote-borders: #e85d3f;
-  --tw-prose-captions: #657367;
-  --tw-prose-code: #28342b;
-  --tw-prose-pre-code: #fffaf1;
-  --tw-prose-pre-bg: #4b5848;
-  --tw-prose-th-borders: rgba(69, 81, 64, 0.3);
-  --tw-prose-td-borders: rgba(69, 81, 64, 0.18);
+  --tw-prose-body: #d5e7df;
+  --tw-prose-headings: #f4fff9;
+  --tw-prose-links: #72ffa8;
+  --tw-prose-bold: #f4fff9;
+  --tw-prose-counters: #bdd2ca;
+  --tw-prose-bullets: #22efae;
+  --tw-prose-hr: rgba(112, 255, 180, 0.24);
+  --tw-prose-quotes: #f4fff9;
+  --tw-prose-quote-borders: #22efae;
+  --tw-prose-captions: #bdd2ca;
+  --tw-prose-code: #f4fff9;
+  --tw-prose-pre-code: #eefbf5;
+  --tw-prose-pre-bg: #0c1b2b;
+  --tw-prose-th-borders: rgba(112, 255, 180, 0.35);
+  --tw-prose-td-borders: rgba(112, 255, 180, 0.22);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -208,5 +222,16 @@ a {
     animation-duration: 0.001ms !important;
     scroll-behavior: auto !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    background-size: auto, 760px auto, 760px auto, auto;
+    background-attachment: scroll, scroll, scroll, scroll;
+  }
+
+  #contenido {
+    scroll-margin-top: 96px;
   }
 }

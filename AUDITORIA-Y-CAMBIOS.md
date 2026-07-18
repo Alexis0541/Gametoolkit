@@ -17,7 +17,7 @@ Se inicio una reconstruccion editorial integral de GamingToolkit sobre Astro. Se
 
 ## Diseno elegido
 
-Identidad gamer editorial calida sin lila, azul ni negro dominante: base crema, superficies claras, verde como color principal, coral como accion y ambar como acento secundario.
+Identidad gamer editorial con fondo grafico oscuro personalizado, acentos verde neon/teal, superficies translúcidas y capas de contraste para mantener legibilidad.
 
 ## Paleta
 
@@ -54,6 +54,7 @@ Inicio, herramientas, fichas, guias, comparativas, seguridad, optimizacion, stre
 - Imagen real en seccion de herramientas destacadas.
 - Imagen real en seguridad.
 - Imagen real en streaming.
+- Fondo grafico del sitio en `public/gaming-pattern-bg.png`.
 
 ## Paginas eliminadas
 
