@@ -1,0 +1,3 @@
+import { tools, guides, comparisons } from '~/data/gaming';
+import { getPermalink } from '~/utils/permalinks';
+export function GET() { const items = [ ...tools.map((item) => ({ title: item.name, excerpt: item.summary, category: item.category, url: getPermalink('/herramientas/' + item.slug) })), ...guides.map((item) => ({ title: item.title, excerpt: item.excerpt, category: item.category, url: getPermalink('/guias/' + item.slug) })), ...comparisons.map((item) => ({ title: item.title, excerpt: item.excerpt, category: item.category, url: getPermalink('/comparativas/' + item.slug) })) ]; return new Response(JSON.stringify(items), { headers: { 'Content-Type': 'application/json' } }); }

@@ -1,67 +1,50 @@
-import { getPermalink, getAsset } from './utils/permalinks';
+import { getPermalink } from './utils/permalinks';
 
 export const headerData = {
   links: [
     { text: 'Inicio', href: getPermalink('/') },
     { text: 'Herramientas', href: getPermalink('/herramientas') },
-    { text: 'Software', href: getPermalink('/software-gaming') },
-    { text: 'Optimizacion', href: getPermalink('/optimizacion') },
-    { text: 'Streaming', href: getPermalink('/streaming') },
-    { text: 'Seguridad', href: getPermalink('/seguridad') },
     { text: 'Guias', href: getPermalink('/guias') },
-    { text: 'Ofertas', href: getPermalink('/ofertas') },
+    { text: 'Optimizacion', href: getPermalink('/optimizacion') },
+    { text: 'Seguridad y privacidad', href: getPermalink('/seguridad') },
+    { text: 'Comparativas', href: getPermalink('/comparativas') },
+    { text: 'Blog', href: getPermalink('/blog') },
   ],
-  actions: [{ text: 'Explorar herramientas', href: getPermalink('/herramientas') }],
+  actions: [{ text: 'Buscar', href: getPermalink('/buscar'), icon: 'tabler:search' }],
 };
 
 export const footerData = {
   links: [
-    {
-      title: 'Categorias',
-      links: [
-        { text: 'Optimizacion', href: getPermalink('/optimizacion') },
-        { text: 'Streaming', href: getPermalink('/streaming') },
-        { text: 'Perifericos', href: getPermalink('/perifericos') },
-        { text: 'Seguridad digital', href: getPermalink('/seguridad') },
-      ],
-    },
-    {
-      title: 'Portal',
-      links: [
-        { text: 'Herramientas', href: getPermalink('/herramientas') },
-        { text: 'Software gaming', href: getPermalink('/software-gaming') },
-        { text: 'Comparativas', href: getPermalink('/comparativas') },
-        { text: 'Guias', href: getPermalink('/guias') },
-        { text: 'Blog', href: getPermalink('/blog') },
-      ],
-    },
-    {
-      title: 'Confianza',
-      links: [
-        { text: 'Nosotros', href: getPermalink('/nosotros') },
-        { text: 'Contacto', href: getPermalink('/contacto') },
-      ],
-    },
-    {
-      title: 'Legal',
-      links: [
-        { text: 'Privacidad', href: getPermalink('/privacidad') },
-        { text: 'Cookies', href: getPermalink('/cookies') },
-        { text: 'Terminos', href: getPermalink('/terminos') },
-      ],
-    },
+    { title: 'Editorial', links: [
+      { text: 'Nosotros', href: getPermalink('/nosotros') },
+      { text: 'Politica editorial', href: getPermalink('/politica-editorial') },
+      { text: 'Metodologia', href: getPermalink('/metodologia') },
+      { text: 'Correcciones', href: getPermalink('/correcciones') },
+    ]},
+    { title: 'Recursos', links: [
+      { text: 'Herramientas', href: getPermalink('/herramientas') },
+      { text: 'Guias', href: getPermalink('/guias') },
+      { text: 'Comparativas', href: getPermalink('/comparativas') },
+      { text: 'Seguridad y privacidad', href: getPermalink('/seguridad') },
+    ]},
+    { title: 'Legal', links: [
+      { text: 'Divulgacion de afiliados', href: getPermalink('/divulgacion-afiliados') },
+      { text: 'Como se financia', href: getPermalink('/financiacion') },
+      { text: 'Privacidad', href: getPermalink('/privacidad') },
+      { text: 'Cookies', href: getPermalink('/cookies') },
+      { text: 'Terminos', href: getPermalink('/terminos') },
+    ]},
+    { title: 'Contacto', links: [
+      { text: 'Contacto', href: getPermalink('/contacto') },
+      { text: 'Mapa del sitio', href: getPermalink('/mapa-del-sitio') },
+      { text: 'RSS', href: getPermalink('/rss.xml') },
+    ]},
   ],
   secondaryLinks: [
-    { text: 'Terminos', href: getPermalink('/terminos') },
     { text: 'Privacidad', href: getPermalink('/privacidad') },
+    { text: 'Cookies', href: getPermalink('/cookies') },
+    { text: 'Terminos', href: getPermalink('/terminos') },
   ],
-  socialLinks: [
-    { ariaLabel: 'X', icon: 'tabler:brand-x', href: '#' },
-    { ariaLabel: 'YouTube', icon: 'tabler:brand-youtube', href: '#' },
-    { ariaLabel: 'Discord', icon: 'tabler:brand-discord', href: '#' },
-    { ariaLabel: 'RSS', icon: 'tabler:rss', href: getAsset('/rss.xml') },
-  ],
-  footNote: `
-    GamingToolkit. Portal editorial sobre software, herramientas, seguridad, streaming y recursos para gamers.
-  `,
+  socialLinks: [],
+  footNote: 'GamingToolkit es un medio editorial independiente sobre herramientas, rendimiento, streaming, seguridad y privacidad para gamers.',
 };

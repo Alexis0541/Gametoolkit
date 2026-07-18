@@ -1,0 +1,84 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import { categories, comparisons, guides, tools } from '~/data/gaming';
+import { getPermalink } from '~/utils/permalinks';
+
+const metadata = {
+  title: 'Mapa del sitio',
+  description: 'Indice de secciones, herramientas, guias y comparativas publicadas en GamingToolkit.',
+};
+---
+
+<PageLayout metadata={metadata}>
+  <main id="contenido">
+    <section class="border-b border-white/10 bg-slate-950 px-4 py-14 sm:px-6">
+      <div class="mx-auto max-w-7xl">
+        <p class="text-sm font-bold uppercase tracking-[0.2em] text-teal-200">Indice</p>
+        <h1 class="mt-3 text-4xl font-black text-white sm:text-5xl">Mapa del sitio</h1>
+        <p class="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
+          Acceso rapido a las paginas principales, categorias editoriales, herramientas, guias y comparativas.
+        </p>
+      </div>
+    </section>
+
+    <section class="px-4 py-12 sm:px-6">
+      <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
+        <div class="gt-card p-6">
+          <h2 class="text-2xl font-black text-white">Secciones</h2>
+          <ul class="mt-5 grid gap-3 text-slate-300">
+            {['herramientas', 'guias', 'optimizacion', 'seguridad', 'streaming', 'software-gaming', 'comparativas', 'blog', 'contacto'].map((slug) => (
+              <li><a class="hover:text-sky-200" href={getPermalink(`/${slug}`)}>{slug.replace('-', ' ')}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="gt-card p-6">
+          <h2 class="text-2xl font-black text-white">Categorias</h2>
+          <ul class="mt-5 grid gap-3 text-slate-300">
+            {categories.map((category) => (
+              <li>{category.title}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="gt-card p-6">
+          <h2 class="text-2xl font-black text-white">Politicas</h2>
+          <ul class="mt-5 grid gap-3 text-slate-300">
+            {['nosotros', 'politica-editorial', 'metodologia', 'correcciones', 'divulgacion-afiliados', 'financiacion', 'privacidad', 'cookies', 'terminos'].map((slug) => (
+              <li><a class="hover:text-sky-200" href={getPermalink(`/${slug}`)}>{slug.replaceAll('-', ' ')}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="gt-band px-4 py-12 sm:px-6">
+      <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
+        <div>
+          <h2 class="text-2xl font-black text-white">Herramientas</h2>
+          <ul class="mt-5 grid gap-2 text-sm text-slate-300">
+            {tools.map((tool) => (
+              <li><a class="hover:text-sky-200" href={getPermalink(`/herramientas/${tool.slug}`)}>{tool.name}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-2xl font-black text-white">Guias</h2>
+          <ul class="mt-5 grid gap-2 text-sm text-slate-300">
+            {guides.map((guide) => (
+              <li><a class="hover:text-sky-200" href={getPermalink(`/guias/${guide.slug}`)}>{guide.title}</a></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="text-2xl font-black text-white">Comparativas</h2>
+          <ul class="mt-5 grid gap-2 text-sm text-slate-300">
+            {comparisons.map((comparison) => (
+              <li><a class="hover:text-sky-200" href={getPermalink(`/comparativas/${comparison.slug}`)}>{comparison.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</PageLayout>

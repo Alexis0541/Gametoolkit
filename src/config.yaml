@@ -10,57 +10,47 @@ metadata:
   title:
     default: GamingToolkit
     template: '%s | GamingToolkit'
-  description: 'Software, herramientas, seguridad, streaming y recursos para gamers de PC, streamers y creadores de contenido.'
+  description: 'Herramientas, guias, comparativas y analisis independientes sobre gaming, rendimiento, streaming, seguridad y privacidad.'
   robots:
     index: true
     follow: true
   openGraph:
     site_name: GamingToolkit
     images:
-      - url: '~/assets/images/default.png'
+      - url: '/og-gametoolkit.svg'
         width: 1200
         height: 628
     type: website
-  twitter:
-    handle: '@gamingtoolkit'
-    site: '@gamingtoolkit'
-    cardType: summary_large_image
-
 i18n:
-  language: en
+  language: es
   textDirection: ltr
 
 apps:
   blog:
-    isEnabled: true
+    isEnabled: false
     postsPerPage: 6
-
     post:
-      isEnabled: true
+      isEnabled: false
       permalink: '/%slug%'
       robots:
-        index: true
-
+        index: false
     list:
-      isEnabled: true
+      isEnabled: false
       pathname: 'blog'
       robots:
-        index: true
-
+        index: false
     category:
-      isEnabled: true
+      isEnabled: false
       pathname: 'category'
       robots:
-        index: true
-
+        index: false
     tag:
-      isEnabled: true
+      isEnabled: false
       pathname: 'tag'
       robots:
         index: false
-
-    isRelatedPostsEnabled: true
-    relatedPostsCount: 4
+    isRelatedPostsEnabled: false
+    relatedPostsCount: 0
 
 analytics:
   vendors:

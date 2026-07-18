@@ -1,0 +1,7 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import { getPermalink } from '~/utils/permalinks';
+import { tools, guides } from '~/data/gaming';
+const pageCategory='herramientas'; const pageGuides = guides.filter((guide) => guide.category === pageCategory || pageCategory === 'herramientas').slice(0, 12); const pageTools = tools.filter((tool) => tool.category === pageCategory || pageCategory === 'herramientas').slice(0, 12); const metadata = { title: 'Blog editorial', description: 'Ultimos contenidos editoriales de GamingToolkit.' };
+---
+<PageLayout metadata={metadata}><section id="contenido" class="px-4 py-14 sm:px-6"><div class="mx-auto max-w-7xl"><h1 class="text-4xl font-black text-white">Blog editorial</h1><p class="mt-4 max-w-3xl text-lg leading-8 text-slate-300">Ultimos contenidos editoriales de GamingToolkit.</p><div class="mt-10 grid gap-8 lg:grid-cols-2"><div><h2 class="text-2xl font-black text-white">Herramientas</h2><div class="mt-5 grid gap-4">{pageTools.map((tool) => <a class="gt-card p-5" href={getPermalink('/herramientas/' + tool.slug)}><h3 class="font-black text-white">{tool.name}</h3><p class="mt-2 text-sm text-slate-400">{tool.summary}</p></a>)}</div></div><div><h2 class="text-2xl font-black text-white">Guias</h2><div class="mt-5 grid gap-4">{pageGuides.map((guide) => <a class="gt-card p-5" href={getPermalink('/guias/' + guide.slug)}><h3 class="font-black text-white">{guide.title}</h3><p class="mt-2 text-sm text-slate-400">{guide.excerpt}</p></a>)}</div></div></div></div></section></PageLayout>

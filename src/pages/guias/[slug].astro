@@ -1,58 +1,11 @@
 ---
-import Layout from '~/layouts/PageLayout.astro';
+import PageLayout from '~/layouts/PageLayout.astro';
 import { guides } from '~/data/gaming';
-
-export function getStaticPaths() {
-  return guides.map((guide) => ({
-    params: { slug: guide.slug },
-    props: { guide },
-  }));
-}
-
+import { getPermalink } from '~/utils/permalinks';
+export function getStaticPaths() { return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } })); }
 const { guide } = Astro.props;
-const metadata = {
-  title: guide.title,
-  description: guide.excerpt,
-  openGraph: { type: 'article' },
-};
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: guide.title,
-  description: guide.excerpt,
-  datePublished: guide.date,
-  author: { '@type': 'Organization', name: 'GamingToolkit' },
-  publisher: { '@type': 'Organization', name: 'GamingToolkit' },
-};
+const paragraphs = ['Esta guia esta escrita para tomar decisiones prudentes. En lugar de prometer mejoras universales, ordena los factores que conviene revisar, explica riesgos comunes y separa lo verificable de lo que depende de cada equipo, red o cuenta.', 'La respuesta corta es empezar por cambios reversibles: revisar configuracion, actualizar desde fuentes oficiales, medir antes y despues, y guardar un registro de lo que se modifica. Si algo empeora, volver atras debe ser sencillo.', 'Antes de tocar ajustes avanzados, confirma que el sistema esta actualizado, que no hay descargas sospechosas, que las cuentas importantes tienen autenticacion adicional y que las copias de seguridad de datos criticos existen.'];
+const steps = ['Define el problema con una frase concreta.', 'Revisa documentacion oficial o ajustes de la aplicacion.', 'Haz un cambio pequeno y reversible.', 'Mide o comprueba el resultado.', 'Documenta la decision para repetirla o deshacerla.'];
+const metadata = { title: guide.title, description: guide.excerpt, openGraph: { type: 'article' } };
 ---
-
-<Layout metadata={metadata}>
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  <article class="px-4 py-14 sm:px-6">
-    <div class="mx-auto max-w-3xl">
-      <p class="font-bold uppercase tracking-wide text-primary">{guide.category} · {guide.readTime}</p>
-      <h1 class="mt-2 text-4xl font-black leading-tight text-white sm:text-5xl">{guide.title}</h1>
-      <p class="mt-5 text-lg leading-8 text-neutral-400">{guide.excerpt}</p>
-
-      <div class="prose prose-invert mt-10 max-w-none prose-headings:font-black prose-a:text-violet-200">
-        <h2>Enfoque recomendado</h2>
-        <p>
-          Esta guia esta preparada como base editorial para GamingToolkit. Antes de publicarla de forma definitiva, conviene completarla con capturas propias, pruebas reales y enlaces oficiales actualizados.
-        </p>
-        <h2>Pasos principales</h2>
-        <ul>
-          <li>Define el objetivo: rendimiento, seguridad, streaming, comunicacion o mantenimiento.</li>
-          <li>Instala herramientas desde fuentes oficiales y evita paquetes de terceros no verificados.</li>
-          <li>Comprueba compatibilidad con tu sistema operativo y hardware.</li>
-          <li>Prueba cambios de uno en uno para entender que mejora y que no.</li>
-          <li>Documenta ajustes importantes para poder revertirlos.</li>
-        </ul>
-        <h2>Buenas practicas</h2>
-        <p>
-          Evita recomendaciones absolutas. El rendimiento y la estabilidad dependen del equipo, drivers, temperatura, red, juego y configuracion. GamingToolkit debe ayudar a comparar con criterio.
-        </p>
-      </div>
-    </div>
-  </article>
-</Layout>
+<PageLayout metadata={metadata}><article id="contenido" class="px-4 py-12 sm:px-6"><div class="mx-auto max-w-4xl"><nav class="text-sm text-slate-400"><a href={getPermalink('/guias')} class="hover:text-sky-200">Guias</a> / {guide.category}</nav><h1 class="mt-4 text-4xl font-black text-white sm:text-5xl">{guide.title}</h1><p class="mt-5 text-lg leading-8 text-slate-300">{guide.excerpt}</p><div class="mt-5 flex flex-wrap gap-2 text-sm text-slate-400"><span>{guide.author}</span><span>Publicado: {guide.date}</span><span>Actualizado: {guide.updated}</span><span>{guide.readTime}</span></div><div class="prose prose-invert mt-10 max-w-none"><h2>Respuesta directa</h2>{paragraphs.map((p) => <p>{p}</p>)}<h2>Indice</h2><ul><li>Comprobaciones previas</li><li>Pasos recomendados</li><li>Errores comunes</li><li>Preguntas frecuentes</li><li>Fuentes y relacionados</li></ul><h2>Comprobaciones previas</h2><p>Trabaja con informacion real del equipo o de la cuenta. Evita consejos que desactivan seguridad, borran servicios sin entenderlos o prometen reducir latencia sin medir ruta, jitter y estabilidad.</p><h2>Pasos recomendados</h2><ol>{steps.map((step) => <li>{step}</li>)}</ol><h2>Advertencias</h2><p>No descargues parches, optimizadores o instaladores desde enlaces no oficiales. En seguridad y privacidad, la comodidad nunca debe justificar compartir codigos de recuperacion, claves maestras o tokens de cuenta.</p><h2>Errores comunes</h2><ul><li>Aplicar muchos cambios a la vez y no saber cual tuvo efecto.</li><li>Confiar en una captura o video sin verificar fecha y version.</li><li>Ignorar copias de seguridad antes de tocar configuraciones importantes.</li></ul><h2>FAQ</h2><details><summary>Esta guia promete mejorar FPS o ping?</summary><p>No. Explica criterios y pasos verificables; el resultado depende del equipo, red, juego y configuracion.</p></details><details><summary>Debo usar siempre una VPN?</summary><p>No. Una VPN puede mejorar privacidad en ciertas redes, pero tambien puede aumentar latencia o causar problemas con servicios.</p></details><h2>Fuentes</h2><p>Cuando una herramienta o protocolo especifico esta implicado, prioriza su documentacion oficial y las politicas de la plataforma correspondiente.</p></div><div class="mt-10 rounded-lg border border-white/10 bg-slate-900 p-5"><h2 class="font-black text-white">Historial de cambios</h2><p class="mt-2 text-sm text-slate-400">{guide.updated}: publicacion inicial editorial.</p></div></div></article></PageLayout>

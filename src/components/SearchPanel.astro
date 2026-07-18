@@ -1,0 +1,18 @@
+---
+import { getPermalink } from '~/utils/permalinks';
+---
+<button class="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-3 py-2 text-sm font-bold text-slate-200 hover:border-sky-300/40 focus:outline-none focus:ring-2 focus:ring-sky-300" type="button" data-search-open aria-haspopup="dialog"><span aria-hidden="true">⌕</span> Buscar</button>
+<div class="fixed inset-0 z-50 hidden bg-slate-950/80 p-4 backdrop-blur" data-search-dialog role="dialog" aria-modal="true" aria-labelledby="search-title"><div class="mx-auto mt-16 max-w-2xl rounded-lg border border-white/10 bg-slate-950 p-5 shadow-2xl"><div class="flex items-center justify-between gap-4"><h2 id="search-title" class="text-xl font-black text-white">Buscar en GamingToolkit</h2><button class="rounded-md border border-white/10 px-3 py-2 text-sm font-bold text-slate-200" type="button" data-search-close>Cerrar</button></div><label class="mt-5 block"><span class="mb-2 block text-sm font-bold text-slate-300">Termino de busqueda</span><input class="w-full rounded-md border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none focus:border-sky-300 focus:ring-2 focus:ring-sky-300/30" data-search-input type="search" placeholder="OBS, VPN, contrasenas, frametime" /></label><div class="mt-4 min-h-24" data-search-results><p class="text-sm text-slate-400">Escribe para buscar guias, herramientas y comparativas.</p></div><p class="mt-4 text-xs text-slate-500">Atajo: presiona / para abrir y Escape para cerrar.</p></div></div>
+<script define:vars={{ searchUrl: getPermalink('/search-index.json') }}>
+  const dialog = document.querySelector('[data-search-dialog]');
+  const input = document.querySelector('[data-search-input]');
+  const results = document.querySelector('[data-search-results]');
+  let index = [];
+  const escapeHtml = (value) => value.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[char]));
+  const openSearch = async () => { dialog?.classList.remove('hidden'); if (!index.length) index = await fetch(searchUrl).then((r) => r.json()).catch(() => []); setTimeout(() => input?.focus(), 20); };
+  const closeSearch = () => dialog?.classList.add('hidden');
+  document.querySelectorAll('[data-search-open]').forEach((button) => button.addEventListener('click', openSearch));
+  document.querySelectorAll('[data-search-close]').forEach((button) => button.addEventListener('click', closeSearch));
+  document.addEventListener('keydown', (event) => { if (event.key === '/' && !['INPUT','TEXTAREA'].includes(document.activeElement?.tagName || '')) { event.preventDefault(); openSearch(); } if (event.key === 'Escape') closeSearch(); });
+  input?.addEventListener('input', () => { const query = input.value.trim().toLowerCase(); if (!query) { results.innerHTML = '<p class="text-sm text-slate-400">Escribe para buscar guias, herramientas y comparativas.</p>'; return; } const found = index.filter((item) => (item.title + ' ' + item.excerpt + ' ' + item.category).toLowerCase().includes(query)).slice(0, 8); results.innerHTML = found.length ? '<ul class="grid gap-2">' + found.map((item) => '<li><a class="block rounded-md border border-white/10 p-3 hover:border-sky-300/40" href="' + item.url + '"><strong class="text-white">' + escapeHtml(item.title) + '</strong><span class="mt-1 block text-sm text-slate-400">' + escapeHtml(item.excerpt) + '</span></a></li>').join('') + '</ul>' : '<p class="rounded-md border border-white/10 p-4 text-sm text-slate-400">No hay resultados con ese termino.</p>'; });
+</script>

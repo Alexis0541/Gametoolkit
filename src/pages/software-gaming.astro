@@ -1,35 +1,7 @@
 ---
-import { Icon } from 'astro-icon/components';
-import Layout from '~/layouts/PageLayout.astro';
-import { categories, tools } from '~/data/gaming';
-
-const softwareTools = tools.filter((tool) => ['optimizacion', 'streaming', 'comunicacion', 'monitoreo', 'personalizacion'].includes(tool.category));
-const metadata = {
-  title: 'Software gaming para PC',
-  description: 'Aplicaciones esenciales para gamers: streaming, comunicacion, monitoreo, optimizacion y personalizacion.',
-};
+import PageLayout from '~/layouts/PageLayout.astro';
+import { getPermalink } from '~/utils/permalinks';
+import { tools, guides } from '~/data/gaming';
+const pageCategory='herramientas'; const pageGuides = guides.filter((guide) => guide.category === pageCategory || pageCategory === 'herramientas').slice(0, 12); const pageTools = tools.filter((tool) => tool.category === pageCategory || pageCategory === 'herramientas').slice(0, 12); const metadata = { title: 'Software gaming', description: 'Catalogo editorial de programas para PC gaming y creacion.' };
 ---
-
-<Layout metadata={metadata}>
-  <section class="border-b border-white/10 bg-neutral-950 px-4 py-14 sm:px-6">
-    <div class="mx-auto max-w-7xl">
-      <p class="font-bold uppercase tracking-wide text-primary">Software gaming</p>
-      <h1 class="mt-2 text-4xl font-black tracking-normal text-white sm:text-5xl">Aplicaciones esenciales para una PC gamer</h1>
-      <p class="mt-4 max-w-3xl text-lg leading-8 text-neutral-400">
-        Selecciona utilidades para comunicarte, medir rendimiento, grabar, transmitir y personalizar tu entorno de juego.
-      </p>
-    </div>
-  </section>
-  <section class="px-4 py-12 sm:px-6">
-    <div class="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 lg:grid-cols-3">
-      {softwareTools.map((tool) => (
-        <a class="rounded-md border border-white/10 bg-neutral-900/70 p-5 transition hover:border-violet-300/40" href={`/herramientas/${tool.slug}`}>
-          <p class="text-sm font-bold text-primary">{categories.find((category) => category.slug === tool.category)?.name}</p>
-          <h2 class="mt-2 text-2xl font-black text-white">{tool.name}</h2>
-          <p class="mt-3 text-sm leading-6 text-neutral-400">{tool.description}</p>
-          <span class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-violet-200">Ver ficha <Icon name="tabler:arrow-right" class="h-4 w-4" /></span>
-        </a>
-      ))}
-    </div>
-  </section>
-</Layout>
+<PageLayout metadata={metadata}><section id="contenido" class="px-4 py-14 sm:px-6"><div class="mx-auto max-w-7xl"><h1 class="text-4xl font-black text-white">Software gaming</h1><p class="mt-4 max-w-3xl text-lg leading-8 text-slate-300">Catalogo editorial de programas para PC gaming y creacion.</p><div class="mt-10 grid gap-8 lg:grid-cols-2"><div><h2 class="text-2xl font-black text-white">Herramientas</h2><div class="mt-5 grid gap-4">{pageTools.map((tool) => <a class="gt-card p-5" href={getPermalink('/herramientas/' + tool.slug)}><h3 class="font-black text-white">{tool.name}</h3><p class="mt-2 text-sm text-slate-400">{tool.summary}</p></a>)}</div></div><div><h2 class="text-2xl font-black text-white">Guias</h2><div class="mt-5 grid gap-4">{pageGuides.map((guide) => <a class="gt-card p-5" href={getPermalink('/guias/' + guide.slug)}><h3 class="font-black text-white">{guide.title}</h3><p class="mt-2 text-sm text-slate-400">{guide.excerpt}</p></a>)}</div></div></div></div></section></PageLayout>
