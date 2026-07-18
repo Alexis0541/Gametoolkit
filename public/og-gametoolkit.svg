@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="628" viewBox="0 0 1200 628" role="img" aria-labelledby="title desc">
   <title id="title">GamingToolkit</title>
-  <desc id="desc">Imagen social de GamingToolkit con identidad gamer editorial.</desc>
+  <desc id="desc">Imagen social de GamingToolkit con identidad editorial gamer en verde, coral y ambar.</desc>
   <defs>
     <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
-      <stop stop-color="#050510"/>
-      <stop offset=".48" stop-color="#16113a"/>
-      <stop offset="1" stop-color="#042f2e"/>
+      <stop stop-color="#f7f3ea"/>
+      <stop offset=".48" stop-color="#fffaf1"/>
+      <stop offset="1" stop-color="#eee5d6"/>
     </linearGradient>
     <linearGradient id="mark" x1="300" x2="890" y1="126" y2="506">
-      <stop stop-color="#38bdf8"/>
-      <stop offset=".48" stop-color="#a855f7"/>
-      <stop offset="1" stop-color="#2dd4bf"/>
+      <stop stop-color="#2f6f4e"/>
+      <stop offset=".48" stop-color="#e85d3f"/>
+      <stop offset="1" stop-color="#bc7726"/>
     </linearGradient>
   </defs>
   <rect width="1200" height="628" fill="url(#bg)"/>
-  <path d="M86 514h1028" stroke="#ffffff" stroke-opacity=".14" stroke-width="2"/>
-  <path d="M120 96h960v402H120z" fill="#020617" fill-opacity=".48" stroke="#ffffff" stroke-opacity=".1"/>
-  <path d="M270 169 390 215v98c0 76-48 127-120 152-72-25-120-76-120-152v-98l120-46Z" fill="#0f172a" stroke="url(#mark)" stroke-width="13"/>
+  <path d="M86 514h1028" stroke="#455140" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M120 96h960v402H120z" fill="#fffaf1" fill-opacity=".86" stroke="#455140" stroke-opacity=".16"/>
+  <path d="M270 169 390 215v98c0 76-48 127-120 152-72-25-120-76-120-152v-98l120-46Z" fill="#f7f3ea" stroke="url(#mark)" stroke-width="13"/>
   <path d="M210 286h43l17-33 18 33h43v43h-43l-18 33-17-33h-43v-43Z" fill="url(#mark)"/>
-  <path d="M217 389h106" stroke="#e0f2fe" stroke-width="15" stroke-linecap="round" opacity=".9"/>
-  <text x="454" y="262" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="74" font-weight="900">GamingToolkit</text>
-  <text x="458" y="326" fill="#bae6fd" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700">Herramientas, rendimiento, streaming y seguridad gamer</text>
-  <text x="458" y="386" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="25">Guias y comparativas editoriales en espanol.</text>
+  <path d="M217 389h106" stroke="#28342b" stroke-width="15" stroke-linecap="round" opacity=".9"/>
+  <text x="454" y="262" fill="#28342b" font-family="Inter, Arial, sans-serif" font-size="74" font-weight="900">GamingToolkit</text>
+  <text x="458" y="326" fill="#2f6f4e" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700">Herramientas, rendimiento, streaming y seguridad gamer</text>
+  <text x="458" y="386" fill="#657367" font-family="Inter, Arial, sans-serif" font-size="25">Guias y comparativas editoriales en espanol.</text>
 </svg>

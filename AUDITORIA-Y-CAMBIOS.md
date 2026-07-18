@@ -17,7 +17,7 @@ Se inicio una reconstruccion editorial integral de GamingToolkit sobre Astro. Se
 
 ## Diseno elegido
 
-Identidad gamer editorial en lila, cian y teal sobre base oscura, con superficies discretas y contraste alto para lectura.
+Identidad gamer editorial calida sin lila, azul ni negro dominante: base crema, superficies claras, verde como color principal, coral como accion y ambar como acento secundario.
 
 ## Paleta
 
@@ -39,12 +39,21 @@ Pendiente: crear PNG final de Apple touch icon con la nueva identidad visual.
 ## Componentes nuevos
 
 - Buscador global accesible en `src/components/SearchPanel.astro`
+- Selector de idioma ES/EN en `src/components/LanguageSwitcher.astro`
+- Script de idioma persistente en `public/scripts/language.js`
 - Header reconstruido sin idiomas ni redes
 - Footer editorial sin perfiles falsos
 
 ## Paginas creadas o reconstruidas
 
 Inicio, herramientas, fichas, guias, comparativas, seguridad, optimizacion, streaming, blog, contacto condicionado, politica editorial, metodologia, correcciones, divulgacion de afiliados, financiacion, privacidad, cookies, terminos, mapa del sitio y 404.
+
+## Imagenes reales
+
+- Carrusel de portada con 3 fotografias reales remotas via Unsplash.
+- Imagen real en seccion de herramientas destacadas.
+- Imagen real en seguridad.
+- Imagen real en streaming.
 
 ## Paginas eliminadas
 
@@ -89,6 +98,8 @@ Verificaciones adicionales:
 - Revision visual en escritorio: el logo y `Inicio` no se sobreponen.
 - Revision visual movil: la navegacion colapsa en boton y el contenido no queda tapado.
 - Buscador probado con `obs`: devuelve resultados reales.
+- Selector ES/EN probado en portada con `/Gametoolkit/?lang=en`.
+- Imagenes remotas probadas con respuesta 200.
 
 ## Configuracion de dominio
 

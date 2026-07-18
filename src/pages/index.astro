@@ -3,14 +3,179 @@ import { Icon } from 'astro-icon/components';
 import PageLayout from '~/layouts/PageLayout.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { categories, tools, guides, comparisons, featuredTools, featuredGuides } from '~/data/gaming';
-const metadata = { title: 'Herramientas, guias y analisis para gamers', description: 'Recursos independientes sobre rendimiento, streaming, software, privacidad y seguridad para mejorar tu experiencia gaming con criterio.' };
-const categoryCounts = categories.map((category) => ({ ...category, count: category.slug === 'comparativas' ? comparisons.length : category.slug === 'herramientas' ? tools.length : tools.filter((tool) => tool.category === category.slug).length + guides.filter((guide) => guide.category === category.slug).length }));
+
+const metadata = {
+  title: 'Herramientas, guias y analisis para gamers',
+  description: 'Recursos independientes sobre rendimiento, streaming, software, privacidad y seguridad para mejorar tu experiencia gaming con criterio.',
+};
+
+const categoryCounts = categories.map((category) => ({
+  ...category,
+  count:
+    category.slug === 'comparativas'
+      ? comparisons.length
+      : category.slug === 'herramientas'
+        ? tools.length
+        : tools.filter((tool) => tool.category === category.slug).length + guides.filter((guide) => guide.category === category.slug).length,
+}));
+
+const carousel = [
+  {
+    title: 'Setup gaming preparado para jugar y crear',
+    caption: 'Rendimiento, audio y captura funcionan mejor cuando el flujo esta ordenado.',
+    image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=80',
+    credit: 'Foto real via Unsplash',
+  },
+  {
+    title: 'Streaming con escena, microfono y luz',
+    caption: 'Las guias priorizan pruebas antes de tocar bitrate, encoder o fuentes.',
+    image: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1400&q=80',
+    credit: 'Foto real via Unsplash',
+  },
+  {
+    title: 'Seguridad sin perder practicidad',
+    caption: 'Cuentas, contrasenas, MFA y privacidad explicadas sin prometer magia.',
+    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80',
+    credit: 'Foto real via Unsplash',
+  },
+];
 ---
+
 <PageLayout metadata={metadata}>
-<section id="contenido" class="overflow-hidden border-b border-white/10 bg-slate-950 px-4 py-16 sm:px-6 lg:py-24"><div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_0.8fr] lg:items-center"><div><p class="text-sm font-bold text-sky-200">Medio editorial independiente para PC gaming</p><h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">Herramientas, guias y analisis para mejorar tu experiencia gaming</h1><p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">Recursos sobre rendimiento, streaming, software, privacidad y seguridad explicados con criterios claros, fuentes oficiales y recomendaciones practicas.</p><div class="mt-8 flex flex-col gap-3 sm:flex-row"><a class="rounded-md bg-sky-300 px-6 py-4 font-black text-slate-950 hover:bg-sky-200" href={getPermalink('/herramientas')}>Explorar herramientas</a><a class="rounded-md border border-white/15 px-6 py-4 font-black text-white hover:bg-white/[0.04]" href={getPermalink('/guias')}>Ver ultimas guias</a></div></div><div class="relative min-h-[360px] rounded-lg border border-white/10 bg-slate-900 p-6"><svg class="h-full w-full" viewBox="0 0 520 360" role="img" aria-label="Panel abstracto de rendimiento y seguridad"><rect width="520" height="360" rx="24" fill="#0f172a"/><path d="M80 250h360" stroke="#334155" stroke-width="2"/><path d="M90 242c48-70 88 55 137-22 34-53 70-84 115-35 26 28 50 14 88-62" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/><path d="M260 42 355 78v78c0 58-38 100-95 121-57-21-95-63-95-121V78l95-36Z" fill="#111827" stroke="#7c3aed" stroke-width="6"/><path d="M220 143h28l12-26 12 26h28v24H272l-12 26-12-26h-28v-24Z" fill="#14b8a6"/><circle cx="104" cy="92" r="22" fill="#1e293b" stroke="#38bdf8" stroke-width="5"/><circle cx="417" cy="265" r="30" fill="#1e293b" stroke="#14b8a6" stroke-width="5"/></svg></div></div></section>
-<section class="px-4 py-16 sm:px-6"><div class="mx-auto max-w-7xl"><p class="font-bold text-sky-200">Categorias principales</p><h2 class="mt-2 text-3xl font-black text-white">Explora por necesidad</h2><div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{categoryCounts.map((category) => <a class="gt-card p-5 transition hover:border-sky-300/40" href={getPermalink(category.slug === 'herramientas' ? '/herramientas' : category.slug === 'comparativas' ? '/comparativas' : category.slug === 'seguridad' ? '/seguridad' : '/' + category.slug)}><Icon name={category.icon} class="h-8 w-8 text-sky-300"/><h3 class="mt-4 text-xl font-black text-white">{category.name}</h3><p class="mt-2 text-sm leading-6 text-slate-400">{category.description}</p><p class="mt-4 text-sm font-bold text-teal-200">{category.count} contenidos</p></a>)}</div></div></section>
-<section class="gt-band px-4 py-16 sm:px-6"><div class="mx-auto max-w-7xl"><h2 class="text-3xl font-black text-white">Herramientas destacadas</h2><div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{featuredTools.map((tool) => <a class="gt-card p-5 hover:border-sky-300/40" href={getPermalink('/herramientas/' + tool.slug)}><p class="text-sm font-bold text-sky-200">{tool.label}</p><h3 class="mt-2 text-2xl font-black text-white">{tool.name}</h3><p class="mt-2 text-sm text-slate-400">{tool.platform}</p><p class="mt-4 leading-7 text-slate-300">{tool.summary}</p><p class="mt-4 text-sm font-bold text-teal-200">Mejor para: {tool.bestFor}</p></a>)}</div></div></section>
-<section class="px-4 py-16 sm:px-6"><div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.75fr_1.25fr]"><div><p class="font-bold text-sky-200">Seguridad y privacidad</p><h2 class="mt-2 text-3xl font-black text-white">Protege cuentas, identidad y conexion sin promesas falsas</h2><p class="mt-4 leading-7 text-slate-400">La seccion cubre contrasenas, MFA, phishing, privacidad para streamers, DNS, Wi-Fi publica y VPN con lenguaje prudente. No hay acuerdos comerciales activos ni enlaces de afiliado.</p><a class="mt-6 inline-flex rounded-md bg-sky-300 px-5 py-3 font-black text-slate-950" href={getPermalink('/seguridad')}>Leer seguridad y privacidad</a></div><div class="grid gap-4 sm:grid-cols-2">{['Proteccion de cuentas','Privacidad para streamers','Redes Wi-Fi y DNS','VPN explicada con limites'].map((item) => <div class="gt-card p-5"><h3 class="font-black text-white">{item}</h3><p class="mt-2 text-sm leading-6 text-slate-400">Guias practicas basadas en criterios verificables y fuentes oficiales cuando corresponde.</p></div>)}</div></div></section>
-<section class="gt-band px-4 py-16 sm:px-6"><div class="mx-auto max-w-7xl"><h2 class="text-3xl font-black text-white">Guias destacadas</h2><div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{featuredGuides.map((guide) => <a class="gt-card p-5 hover:border-sky-300/40" href={getPermalink('/guias/' + guide.slug)}><p class="text-sm font-bold text-sky-200">{guide.category} · {guide.readTime}</p><h3 class="mt-2 text-xl font-black text-white">{guide.title}</h3><p class="mt-3 text-sm leading-6 text-slate-400">{guide.excerpt}</p><p class="mt-4 text-xs text-slate-500">Actualizado: {guide.updated}</p></a>)}</div></div></section>
-<section class="px-4 py-16 sm:px-6"><div class="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3"><div><p class="font-bold text-sky-200">Como evaluamos</p><h2 class="mt-2 text-3xl font-black text-white">Criterios antes que puntuaciones</h2></div><div class="grid gap-4 sm:grid-cols-2 lg:col-span-2">{['Documentacion oficial y version disponible','Uso practico declarado cuando exista comprobacion','Privacidad, seguridad y permisos','Compatibilidad, precio y mantenimiento'].map((item) => <div class="gt-card p-5"><p class="font-bold text-white">{item}</p></div>)}<a class="gt-card p-5 font-black text-sky-200" href={getPermalink('/metodologia')}>Ver metodologia completa</a></div></div></section>
+  <section id="contenido" class="overflow-hidden border-b border-white/10 bg-slate-950 px-4 py-14 sm:px-6 lg:py-20">
+    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div>
+        <p class="text-sm font-black uppercase tracking-[0.18em] text-sky-200">Medio editorial independiente para PC gaming</p>
+        <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">Herramientas, guias y analisis para mejorar tu experiencia gaming</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-slate-300">Recursos sobre rendimiento, streaming, software, privacidad y seguridad explicados con criterios claros, fuentes oficiales y recomendaciones practicas.</p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a class="rounded-md bg-sky-300 px-6 py-4 font-black text-slate-950 hover:bg-sky-200" href={getPermalink('/herramientas')}>Explorar herramientas</a>
+          <a class="rounded-md border border-white/15 px-6 py-4 font-black text-white hover:bg-white/[0.04]" href={getPermalink('/guias')}>Ver ultimas guias</a>
+        </div>
+        <div class="mt-8 grid grid-cols-3 gap-3 text-center">
+          <div class="gt-card p-4"><p class="text-2xl font-black text-white">{tools.length}</p><p class="text-xs font-bold text-slate-400">Herramientas</p></div>
+          <div class="gt-card p-4"><p class="text-2xl font-black text-white">{guides.length}</p><p class="text-xs font-bold text-slate-400">Guias</p></div>
+          <div class="gt-card p-4"><p class="text-2xl font-black text-white">{comparisons.length}</p><p class="text-xs font-bold text-slate-400">Comparativas</p></div>
+        </div>
+      </div>
+
+      <div class="gt-photo relative" data-carousel>
+        {carousel.map((slide, index) => (
+          <figure class:list={['gt-carousel-slide h-full', { 'is-active': index === 0 }]} data-carousel-slide>
+            <img src={slide.image} alt={slide.title} loading={index === 0 ? 'eager' : 'lazy'} />
+            <figcaption class="absolute inset-x-4 bottom-4 rounded-md border border-white/10 bg-slate-950/80 p-4">
+              <p class="text-xl font-black text-white">{slide.title}</p>
+              <p class="mt-1 text-sm leading-6 text-slate-300">{slide.caption}</p>
+              <p class="mt-2 text-xs font-bold text-slate-500">{slide.credit}</p>
+            </figcaption>
+          </figure>
+        ))}
+        <div class="absolute right-4 top-4 flex gap-2">
+          {carousel.map((_, index) => <button class="h-3 w-3 rounded-full border border-white/10 bg-white/[0.03]" type="button" data-carousel-dot={index} aria-label={`Mostrar foto ${index + 1}`}></button>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 py-16 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-bold text-sky-200">Categorias principales</p>
+      <h2 class="mt-2 text-3xl font-black text-white">Explora por necesidad</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {categoryCounts.map((category) => (
+          <a class="gt-card p-5 transition hover:border-sky-300/40" href={getPermalink(category.slug === 'herramientas' ? '/herramientas' : category.slug === 'comparativas' ? '/comparativas' : category.slug === 'seguridad' ? '/seguridad' : '/' + category.slug)}>
+            <Icon name={category.icon} class="h-8 w-8 text-sky-300"/>
+            <h3 class="mt-4 text-xl font-black text-white">{category.name}</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-400">{category.description}</p>
+            <p class="mt-4 text-sm font-bold text-teal-200">{category.count} contenidos</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="gt-band px-4 py-16 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+      <div class="gt-photo min-h-[360px]">
+        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80" alt="Control y pantalla de juego en un entorno real" loading="lazy" />
+      </div>
+      <div>
+        <h2 class="text-3xl font-black text-white">Herramientas destacadas</h2>
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          {featuredTools.slice(0, 4).map((tool) => (
+            <a class="gt-card p-5 hover:border-sky-300/40" href={getPermalink('/herramientas/' + tool.slug)}>
+              <p class="text-sm font-bold text-sky-200">{tool.label}</p>
+              <h3 class="mt-2 text-2xl font-black text-white">{tool.name}</h3>
+              <p class="mt-2 text-sm text-slate-400">{tool.platform}</p>
+              <p class="mt-4 leading-7 text-slate-300">{tool.summary}</p>
+              <p class="mt-4 text-sm font-bold text-teal-200">Mejor para: {tool.bestFor}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 py-16 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.75fr_1.25fr]">
+      <div>
+        <p class="font-bold text-sky-200">Seguridad y privacidad</p>
+        <h2 class="mt-2 text-3xl font-black text-white">Protege cuentas, identidad y conexion sin promesas falsas</h2>
+        <p class="mt-4 leading-7 text-slate-400">La seccion cubre contrasenas, MFA, phishing, privacidad para streamers, DNS, Wi-Fi publica y VPN con lenguaje prudente. No hay acuerdos comerciales activos ni enlaces de afiliado.</p>
+        <a class="mt-6 inline-flex rounded-md bg-sky-300 px-5 py-3 font-black text-slate-950" href={getPermalink('/seguridad')}>Leer seguridad y privacidad</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {['Proteccion de cuentas','Privacidad para streamers','Redes Wi-Fi y DNS','VPN explicada con limites'].map((item) => (
+          <div class="gt-card p-5">
+            <h3 class="font-black text-white">{item}</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-400">Guias practicas basadas en criterios verificables y fuentes oficiales cuando corresponde.</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="gt-band px-4 py-16 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+      <h2 class="text-3xl font-black text-white">Guias destacadas</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {featuredGuides.map((guide) => (
+          <a class="gt-card p-5 hover:border-sky-300/40" href={getPermalink('/guias/' + guide.slug)}>
+            <p class="text-sm font-bold text-sky-200">{guide.category} · {guide.readTime}</p>
+            <h3 class="mt-2 text-xl font-black text-white">{guide.title}</h3>
+            <p class="mt-3 text-sm leading-6 text-slate-400">{guide.excerpt}</p>
+            <p class="mt-4 text-xs text-slate-500">Actualizado: {guide.updated}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 py-16 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3">
+      <div>
+        <p class="font-bold text-sky-200">Como evaluamos</p>
+        <h2 class="mt-2 text-3xl font-black text-white">Criterios antes que puntuaciones</h2>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:col-span-2">
+        {['Documentacion oficial y version disponible','Uso practico declarado cuando exista comprobacion','Privacidad, seguridad y permisos','Compatibilidad, precio y mantenimiento'].map((item) => <div class="gt-card p-5"><p class="font-bold text-white">{item}</p></div>)}
+        <a class="gt-card p-5 font-black text-sky-200" href={getPermalink('/metodologia')}>Ver metodologia completa</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const root = document.querySelector('[data-carousel]');
+    const slides = Array.from(document.querySelectorAll('[data-carousel-slide]'));
+    const dots = Array.from(document.querySelectorAll('[data-carousel-dot]'));
+    let current = 0;
+    const show = (index) => {
+      current = index % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
+      dots.forEach((dot, i) => dot.classList.toggle('bg-sky-300', i === current));
+    };
+    dots.forEach((dot, index) => dot.addEventListener('click', () => show(index)));
+    if (root && slides.length > 1) setInterval(() => show(current + 1), 5200);
+    show(0);
+  </script>
 </PageLayout>

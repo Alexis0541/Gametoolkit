@@ -2,6 +2,34 @@
 import PageLayout from '~/layouts/PageLayout.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { tools, guides } from '~/data/gaming';
-const pageCategory='streaming'; const pageGuides = guides.filter((guide) => guide.category === pageCategory || pageCategory === 'herramientas').slice(0, 12); const pageTools = tools.filter((tool) => tool.category === pageCategory || pageCategory === 'herramientas').slice(0, 12); const metadata = { title: 'Streaming y creacion', description: 'OBS, audio, escenas, bitrate, capturas y privacidad durante directos.' };
+
+const pageCategory = 'streaming';
+const pageGuides = guides.filter((guide) => guide.category === pageCategory).slice(0, 12);
+const pageTools = tools.filter((tool) => tool.category === pageCategory).slice(0, 12);
+const metadata = { title: 'Streaming y creacion', description: 'OBS, audio, escenas, bitrate, capturas y privacidad durante directos.' };
 ---
-<PageLayout metadata={metadata}><section id="contenido" class="px-4 py-14 sm:px-6"><div class="mx-auto max-w-7xl"><h1 class="text-4xl font-black text-white">Streaming y creacion</h1><p class="mt-4 max-w-3xl text-lg leading-8 text-slate-300">OBS, audio, escenas, bitrate, capturas y privacidad durante directos.</p><div class="mt-10 grid gap-8 lg:grid-cols-2"><div><h2 class="text-2xl font-black text-white">Herramientas</h2><div class="mt-5 grid gap-4">{pageTools.map((tool) => <a class="gt-card p-5" href={getPermalink('/herramientas/' + tool.slug)}><h3 class="font-black text-white">{tool.name}</h3><p class="mt-2 text-sm text-slate-400">{tool.summary}</p></a>)}</div></div><div><h2 class="text-2xl font-black text-white">Guias</h2><div class="mt-5 grid gap-4">{pageGuides.map((guide) => <a class="gt-card p-5" href={getPermalink('/guias/' + guide.slug)}><h3 class="font-black text-white">{guide.title}</h3><p class="mt-2 text-sm text-slate-400">{guide.excerpt}</p></a>)}</div></div></div></div></section></PageLayout>
+
+<PageLayout metadata={metadata}>
+  <section id="contenido" class="px-4 py-14 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+      <div>
+        <h1 class="text-4xl font-black text-white">Streaming y creacion</h1>
+        <p class="mt-4 max-w-3xl text-lg leading-8 text-slate-300">OBS, audio, escenas, bitrate, capturas y privacidad durante directos.</p>
+        <p class="mt-4 leading-7 text-slate-400">La meta es que cada directo sea repetible: misma escena base, audio comprobado, encoder estable y fuentes revisadas antes de emitir.</p>
+      </div>
+      <div class="gt-photo min-h-[340px]">
+        <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1200&q=80" alt="Setup real de streaming con monitores y microfono" loading="eager" />
+      </div>
+    </div>
+    <div class="mx-auto mt-10 grid max-w-7xl gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-black text-white">Herramientas</h2>
+        <div class="mt-5 grid gap-4">{pageTools.map((tool) => <a class="gt-card p-5" href={getPermalink('/herramientas/' + tool.slug)}><h3 class="font-black text-white">{tool.name}</h3><p class="mt-2 text-sm text-slate-400">{tool.summary}</p></a>)}</div>
+      </div>
+      <div>
+        <h2 class="text-2xl font-black text-white">Guias</h2>
+        <div class="mt-5 grid gap-4">{pageGuides.map((guide) => <a class="gt-card p-5" href={getPermalink('/guias/' + guide.slug)}><h3 class="font-black text-white">{guide.title}</h3><p class="mt-2 text-sm text-slate-400">{guide.excerpt}</p></a>)}</div>
+      </div>
+    </div>
+  </section>
+</PageLayout>

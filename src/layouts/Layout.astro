@@ -18,7 +18,7 @@ const siteBase = SITE.base && SITE.base !== '/' ? SITE.base.replace(/\/$/, '') :
 <!doctype html>
 <html lang={language} dir={textDirection}>
   <head><CommonMeta /><Favicons /><CustomStyles /><ApplyColorMode /><Metadata {...metadata} /><SiteVerification /><Analytics /></head>
-  <body class="bg-page text-slate-100 antialiased"><slot /><BasicScripts /><script define:vars={{ siteBase }} is:inline>
+  <body class="bg-page text-slate-100 antialiased"><slot /><BasicScripts /><script src={siteBase + '/scripts/language.js'}></script><script define:vars={{ siteBase }} is:inline>
     const applySiteBaseToLinks = () => {
       if (siteBase) {
         document.querySelectorAll('a[href^="/"], form[action^="/"]').forEach((element) => {

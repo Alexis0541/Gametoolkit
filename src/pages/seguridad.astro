@@ -2,6 +2,41 @@
 import PageLayout from '~/layouts/PageLayout.astro';
 import { getPermalink } from '~/utils/permalinks';
 import { guides } from '~/data/gaming';
-const securityGuides = guides.filter((guide) => ['seguridad','privacidad'].includes(guide.category)); const metadata = { title: 'Seguridad y privacidad gaming', description: 'Guias sobre cuentas, contrasenas, MFA, phishing, DNS, Wi-Fi publica, VPN y privacidad para streamers.' };
+
+const securityGuides = guides.filter((guide) => ['seguridad','privacidad'].includes(guide.category));
+const metadata = { title: 'Seguridad y privacidad gaming', description: 'Guias sobre cuentas, contrasenas, MFA, phishing, DNS, Wi-Fi publica, VPN y privacidad para streamers.' };
 ---
-<PageLayout metadata={metadata}><section id="contenido" class="px-4 py-14 sm:px-6"><div class="mx-auto max-w-7xl"><h1 class="text-4xl font-black text-white">Seguridad y privacidad</h1><p class="mt-4 max-w-3xl text-lg leading-8 text-slate-300">Proteccion de cuentas, privacidad para streamers, redes publicas, DNS y VPN con explicaciones honestas. Una VPN puede ayudar en ciertos contextos, pero no garantiza anonimato total ni menor ping.</p><div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{['Contrasenas y MFA','Phishing y cuentas robadas','Privacidad en directos','Wi-Fi publica y DNS','VPN y limites reales','Buenas practicas de descarga'].map((item) => <div class="gt-card p-5"><h2 class="font-black text-white">{item}</h2><p class="mt-2 text-sm leading-6 text-slate-400">Criterios practicos para reducir riesgos sin bloquear el uso normal del equipo.</p></div>)}</div><h2 class="mt-12 text-3xl font-black text-white">Guias de seguridad y privacidad</h2><div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{securityGuides.map((guide) => <a class="gt-card p-5" href={getPermalink('/guias/' + guide.slug)}><p class="text-sm font-bold text-sky-200">{guide.category}</p><h3 class="mt-2 text-xl font-black text-white">{guide.title}</h3><p class="mt-2 text-sm text-slate-400">{guide.excerpt}</p></a>)}</div></div></section></PageLayout>
+
+<PageLayout metadata={metadata}>
+  <section id="contenido" class="px-4 py-14 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+      <div>
+        <h1 class="text-4xl font-black text-white">Seguridad y privacidad</h1>
+        <p class="mt-4 max-w-3xl text-lg leading-8 text-slate-300">Proteccion de cuentas, privacidad para streamers, redes publicas, DNS y VPN con explicaciones honestas. Una VPN puede ayudar en ciertos contextos, pero no garantiza anonimato total ni menor ping.</p>
+      </div>
+      <div class="gt-photo min-h-[340px]">
+        <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?auto=format&fit=crop&w=1200&q=80" alt="Persona revisando seguridad digital en un portatil" loading="eager" />
+      </div>
+    </div>
+    <div class="mx-auto mt-10 max-w-7xl">
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {['Contrasenas y MFA','Phishing y cuentas robadas','Privacidad en directos','Wi-Fi publica y DNS','VPN y limites reales','Buenas practicas de descarga'].map((item) => (
+          <div class="gt-card p-5">
+            <h2 class="font-black text-white">{item}</h2>
+            <p class="mt-2 text-sm leading-6 text-slate-400">Criterios practicos para reducir riesgos sin bloquear el uso normal del equipo.</p>
+          </div>
+        ))}
+      </div>
+      <h2 class="mt-12 text-3xl font-black text-white">Guias de seguridad y privacidad</h2>
+      <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {securityGuides.map((guide) => (
+          <a class="gt-card p-5" href={getPermalink('/guias/' + guide.slug)}>
+            <p class="text-sm font-bold text-sky-200">{guide.category}</p>
+            <h3 class="mt-2 text-xl font-black text-white">{guide.title}</h3>
+            <p class="mt-2 text-sm text-slate-400">{guide.excerpt}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</PageLayout>

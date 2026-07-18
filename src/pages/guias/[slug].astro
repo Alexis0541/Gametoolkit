@@ -2,10 +2,121 @@
 import PageLayout from '~/layouts/PageLayout.astro';
 import { guides } from '~/data/gaming';
 import { getPermalink } from '~/utils/permalinks';
-export function getStaticPaths() { return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } })); }
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+
 const { guide } = Astro.props;
-const paragraphs = ['Esta guia esta escrita para tomar decisiones prudentes. En lugar de prometer mejoras universales, ordena los factores que conviene revisar, explica riesgos comunes y separa lo verificable de lo que depende de cada equipo, red o cuenta.', 'La respuesta corta es empezar por cambios reversibles: revisar configuracion, actualizar desde fuentes oficiales, medir antes y despues, y guardar un registro de lo que se modifica. Si algo empeora, volver atras debe ser sencillo.', 'Antes de tocar ajustes avanzados, confirma que el sistema esta actualizado, que no hay descargas sospechosas, que las cuentas importantes tienen autenticacion adicional y que las copias de seguridad de datos criticos existen.'];
-const steps = ['Define el problema con una frase concreta.', 'Revisa documentacion oficial o ajustes de la aplicacion.', 'Haz un cambio pequeno y reversible.', 'Mide o comprueba el resultado.', 'Documenta la decision para repetirla o deshacerla.'];
 const metadata = { title: guide.title, description: guide.excerpt, openGraph: { type: 'article' } };
+
+const contextByCategory = {
+  optimizacion: 'En optimizacion, el objetivo no es tocar todo: es identificar cuellos de botella, medir antes y despues, y evitar cambios que sacrifiquen estabilidad o seguridad.',
+  monitoreo: 'En monitorizacion, una lectura aislada no basta. Conviene mirar tendencias, temperaturas bajo carga real, frametime y comportamiento despues de varios minutos de juego.',
+  streaming: 'En streaming, la calidad final depende de escena, encoder, bitrate, audio, iluminacion, red y privacidad. Ajusta por partes para saber que cambio produjo el resultado.',
+  seguridad: 'En seguridad, la prioridad es reducir riesgo sin crear rutinas imposibles de mantener. Una cuenta protegida combina contrasenas unicas, MFA, recuperacion cuidada y sentido comun.',
+  comunicacion: 'En comunicacion, separa juego, chat y audio personal. Lo importante es que la herramienta sea estable, clara y facil de revisar antes de entrar a una partida o directo.',
+  privacidad: 'En privacidad, evita promesas absolutas. La meta es exponer menos datos, entender que comparte cada app y saber cuando una configuracion puede afectar latencia o acceso.',
+};
+
+const steps = [
+  'Define el problema con una frase concreta y anota cuando ocurre.',
+  'Revisa la version de la herramienta, sistema o juego implicado.',
+  'Cierra variables innecesarias: descargas, overlays duplicados, apps en segundo plano o escenas no usadas.',
+  'Aplica un cambio pequeno y reversible.',
+  'Mide el resultado con el mismo escenario para poder comparar.',
+  'Guarda la configuracion que funciona y documenta como volver atras.',
+];
+
+const checks = [
+  'Captura el estado inicial: FPS, frametime, latencia, uso de CPU/GPU o configuracion de cuenta segun el tema.',
+  'Confirma que estas usando fuentes oficiales o ajustes documentados.',
+  'Evita instaladores, parches o optimizadores sin reputacion clara.',
+  'Si hay cuentas o datos privados, revisa que no aparezcan en capturas, escenas o registros compartidos.',
+];
 ---
-<PageLayout metadata={metadata}><article id="contenido" class="px-4 py-12 sm:px-6"><div class="mx-auto max-w-4xl"><nav class="text-sm text-slate-400"><a href={getPermalink('/guias')} class="hover:text-sky-200">Guias</a> / {guide.category}</nav><h1 class="mt-4 text-4xl font-black text-white sm:text-5xl">{guide.title}</h1><p class="mt-5 text-lg leading-8 text-slate-300">{guide.excerpt}</p><div class="mt-5 flex flex-wrap gap-2 text-sm text-slate-400"><span>{guide.author}</span><span>Publicado: {guide.date}</span><span>Actualizado: {guide.updated}</span><span>{guide.readTime}</span></div><div class="prose prose-invert mt-10 max-w-none"><h2>Respuesta directa</h2>{paragraphs.map((p) => <p>{p}</p>)}<h2>Indice</h2><ul><li>Comprobaciones previas</li><li>Pasos recomendados</li><li>Errores comunes</li><li>Preguntas frecuentes</li><li>Fuentes y relacionados</li></ul><h2>Comprobaciones previas</h2><p>Trabaja con informacion real del equipo o de la cuenta. Evita consejos que desactivan seguridad, borran servicios sin entenderlos o prometen reducir latencia sin medir ruta, jitter y estabilidad.</p><h2>Pasos recomendados</h2><ol>{steps.map((step) => <li>{step}</li>)}</ol><h2>Advertencias</h2><p>No descargues parches, optimizadores o instaladores desde enlaces no oficiales. En seguridad y privacidad, la comodidad nunca debe justificar compartir codigos de recuperacion, claves maestras o tokens de cuenta.</p><h2>Errores comunes</h2><ul><li>Aplicar muchos cambios a la vez y no saber cual tuvo efecto.</li><li>Confiar en una captura o video sin verificar fecha y version.</li><li>Ignorar copias de seguridad antes de tocar configuraciones importantes.</li></ul><h2>FAQ</h2><details><summary>Esta guia promete mejorar FPS o ping?</summary><p>No. Explica criterios y pasos verificables; el resultado depende del equipo, red, juego y configuracion.</p></details><details><summary>Debo usar siempre una VPN?</summary><p>No. Una VPN puede mejorar privacidad en ciertas redes, pero tambien puede aumentar latencia o causar problemas con servicios.</p></details><h2>Fuentes</h2><p>Cuando una herramienta o protocolo especifico esta implicado, prioriza su documentacion oficial y las politicas de la plataforma correspondiente.</p></div><div class="mt-10 rounded-lg border border-white/10 bg-slate-900 p-5"><h2 class="font-black text-white">Historial de cambios</h2><p class="mt-2 text-sm text-slate-400">{guide.updated}: publicacion inicial editorial.</p></div></div></article></PageLayout>
+
+<PageLayout metadata={metadata}>
+  <article id="contenido" class="px-4 py-12 sm:px-6">
+    <div class="mx-auto max-w-4xl">
+      <nav class="text-sm text-slate-400"><a href={getPermalink('/guias')} class="hover:text-sky-200">Guias</a> / {guide.category}</nav>
+      <h1 class="mt-4 text-4xl font-black text-white sm:text-5xl">{guide.title}</h1>
+      <p class="mt-5 text-lg leading-8 text-slate-300">{guide.excerpt}</p>
+      <div class="mt-5 flex flex-wrap gap-2 text-sm text-slate-400">
+        <span>{guide.author}</span>
+        <span>Publicado: {guide.date}</span>
+        <span>Actualizado: {guide.updated}</span>
+        <span>{guide.readTime}</span>
+      </div>
+
+      <div class="gt-quote mt-8 rounded-md p-5">
+        <p class="font-bold text-white">Respuesta directa</p>
+        <p class="mt-2 leading-7 text-slate-300">{contextByCategory[guide.category] || 'Esta guia ordena decisiones practicas para resolver el problema con cambios comprobables, reversibles y faciles de explicar.'}</p>
+      </div>
+
+      <div class="prose prose-invert mt-10 max-w-none">
+        <h2>Indice</h2>
+        <ul>
+          <li>Diagnostico inicial</li>
+          <li>Comprobaciones previas</li>
+          <li>Aplicacion paso a paso</li>
+          <li>Como comprobar resultados</li>
+          <li>Cuando volver atras</li>
+          <li>Preguntas frecuentes</li>
+          <li>Fuentes y relacionados</li>
+        </ul>
+
+        <h2>Diagnostico inicial</h2>
+        <p>Antes de cambiar nada, separa sintomas de causas. Un tiron puede venir de temperatura, almacenamiento, red, overlay, controlador o configuracion del juego. Un problema de seguridad puede venir de contrasenas repetidas, correos falsos, permisos excesivos o falta de autenticacion adicional.</p>
+        <p>La forma mas fiable de avanzar es reducir variables. Trabaja con una sola partida, una sola escena o una sola cuenta a la vez. Si todo se modifica al mismo tiempo, cualquier mejora queda mezclada con ruido y no se puede repetir.</p>
+
+        <h2>Comprobaciones previas</h2>
+        <ul>{checks.map((check) => <li>{check}</li>)}</ul>
+
+        <h2>Aplicacion paso a paso</h2>
+        <ol>{steps.map((step) => <li>{step}</li>)}</ol>
+
+        <h2>Como comprobar resultados</h2>
+        <p>Repite la prueba en condiciones parecidas: mismo juego, mapa o escena; misma resolucion; mismas aplicaciones abiertas; misma red cuando el tema sea latencia o streaming. En rendimiento, mira FPS promedio, 1% low y frametime. En seguridad, comprueba acceso, alertas, metodos de recuperacion y sesiones activas.</p>
+        <p>Si el resultado mejora, guarda la configuracion y anota la fecha. Si no mejora, revierte el cambio antes de probar otra cosa. Ese registro simple evita perder tiempo cuando el problema vuelve semanas despues.</p>
+
+        <h2>Cuando volver atras</h2>
+        <p>Vuelve atras si aparecen cierres inesperados, artefactos graficos, audio entrecortado, perdida de acceso, latencia peor o cambios que no puedes explicar. Un ajuste que solo funciona una vez no debe considerarse solucion estable.</p>
+
+        <h2>Advertencias</h2>
+        <p>No descargues parches, optimizadores o instaladores desde enlaces no oficiales. En seguridad y privacidad, la comodidad nunca debe justificar compartir codigos de recuperacion, claves maestras o tokens de cuenta.</p>
+
+        <h2>Errores comunes</h2>
+        <ul>
+          <li>Aplicar muchos cambios a la vez y no saber cual tuvo efecto.</li>
+          <li>Confiar en una captura o video sin verificar fecha y version.</li>
+          <li>Ignorar copias de seguridad antes de tocar configuraciones importantes.</li>
+          <li>Medir solo FPS promedio e ignorar frametime, estabilidad o perdida de paquetes.</li>
+          <li>Confundir privacidad con anonimato total o VPN con menor ping garantizado.</li>
+        </ul>
+
+        <h2>Preguntas frecuentes</h2>
+        <details>
+          <summary>Esta guia promete mejorar FPS o ping?</summary>
+          <p>No. Explica criterios y pasos verificables; el resultado depende del equipo, red, juego y configuracion.</p>
+        </details>
+        <details>
+          <summary>Debo usar siempre una VPN?</summary>
+          <p>No. Una VPN puede mejorar privacidad en ciertas redes, pero tambien puede aumentar latencia o causar problemas con servicios.</p>
+        </details>
+        <details>
+          <summary>Que hago si el cambio empeora todo?</summary>
+          <p>Revierte el ultimo ajuste, reinicia si aplica y vuelve al registro inicial. No sigas acumulando cambios sobre una base inestable.</p>
+        </details>
+
+        <h2>Fuentes</h2>
+        <p>Cuando una herramienta o protocolo especifico esta implicado, prioriza su documentacion oficial, notas de version y politicas de la plataforma correspondiente.</p>
+      </div>
+
+      <div class="mt-10 rounded-lg border border-white/10 bg-slate-900 p-5">
+        <h2 class="font-black text-white">Historial de cambios</h2>
+        <p class="mt-2 text-sm text-slate-400">{guide.updated}: publicacion inicial editorial.</p>
+      </div>
+    </div>
+  </article>
+</PageLayout>
