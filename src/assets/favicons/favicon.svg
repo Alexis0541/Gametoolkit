@@ -1,13 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="GamingToolkit">
-  <defs>
-    <linearGradient id="g" x1="18" x2="78" y1="14" y2="84" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#72ffa8"/>
-      <stop offset=".52" stop-color="#22efae"/>
-      <stop offset="1" stop-color="#14b8a6"/>
-    </linearGradient>
-  </defs>
-  <rect width="96" height="96" rx="22" fill="#122236"/>
-  <path d="M48 9 81 22v25c0 21-13 35-33 42-20-7-33-21-33-42V22L48 9Z" fill="#102034" stroke="url(#g)" stroke-width="4"/>
-  <path d="M31 39h12l5-9 5 9h12v12H53l-5 9-5-9H31V39Z" fill="url(#g)"/>
-  <path d="M33 67h30" stroke="#eefbf5" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  <rect width="96" height="96" rx="22" fill="#fffdf8"/>
+  <rect x="8" y="18" width="80" height="60" rx="18" fill="#121b36"/>
+  <path d="M20 48c0-12 7-20 19-20h18c12 0 19 8 19 20v7c0 10-7 17-16 17-8 0-12-5-16-10h-8c-4 5-8 10-16 10-9 0-16-7-16-17v-7Z" fill="#7630b3" stroke="#121b36" stroke-width="5"/>
+  <path d="M28 47h18M37 38v18" stroke="#facc15" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="62" cy="42" r="5" fill="#ef4444"/>
+  <circle cx="72" cy="52" r="5" fill="#8db6a7"/>
+  <circle cx="62" cy="61" r="5" fill="#facc15"/>
 </svg>

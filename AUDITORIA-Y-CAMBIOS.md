@@ -17,7 +17,7 @@ Se inicio una reconstruccion editorial integral de GamingToolkit sobre Astro. Se
 
 ## Diseno elegido
 
-Identidad gamer editorial con fondo grafico oscuro personalizado, acentos verde neon/teal, superficies translúcidas y capas de contraste para mantener legibilidad.
+Identidad arcade gamer con fondo grafico claro personalizado, logo nuevo tipo mando, tipografia combinada Orbitron/Rajdhani, tarjetas translucidas y acentos morado, rojo y amarillo.
 
 ## Paleta
 
@@ -54,7 +54,9 @@ Inicio, herramientas, fichas, guias, comparativas, seguridad, optimizacion, stre
 - Imagen real en seccion de herramientas destacadas.
 - Imagen real en seguridad.
 - Imagen real en streaming.
-- Fondo grafico del sitio en `public/gaming-pattern-bg.png`.
+- Fondo grafico del sitio en `public/gaming-play-bg.png`.
+- Imagenes reales en fichas de herramientas, listados, guias y comparativas.
+- Videos embebidos de YouTube en guias, comparativas y fichas de herramientas.
 
 ## Paginas eliminadas
 
@@ -101,6 +103,7 @@ Verificaciones adicionales:
 - Buscador probado con `obs`: devuelve resultados reales.
 - Selector ES/EN probado en portada con `/Gametoolkit/?lang=en`.
 - Imagenes remotas probadas con respuesta 200.
+- Video embebido via `youtube-nocookie.com` probado con respuesta 200.
 
 ## Configuracion de dominio
 

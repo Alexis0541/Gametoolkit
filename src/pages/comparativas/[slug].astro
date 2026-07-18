@@ -1,9 +1,57 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
 import { comparisons } from '~/data/gaming';
+import { getCategoryMedia } from '~/data/media';
 import { getPermalink } from '~/utils/permalinks';
-export function getStaticPaths() { return comparisons.map((comparison) => ({ params: { slug: comparison.slug }, props: { comparison } })); }
+
+export function getStaticPaths() {
+  return comparisons.map((comparison) => ({ params: { slug: comparison.slug }, props: { comparison } }));
+}
+
 const { comparison } = Astro.props;
+const media = getCategoryMedia(comparison.category);
 const metadata = { title: comparison.title, description: comparison.excerpt, openGraph: { type: 'article' } };
 ---
-<PageLayout metadata={metadata}><article id="contenido" class="px-4 py-12 sm:px-6"><div class="mx-auto max-w-4xl"><nav class="text-sm text-slate-400"><a href={getPermalink('/comparativas')}>Comparativas</a> / {comparison.category}</nav><h1 class="mt-4 text-4xl font-black text-white sm:text-5xl">{comparison.title}</h1><p class="mt-5 text-lg leading-8 text-slate-300">{comparison.excerpt}</p><p class="mt-4 text-sm text-slate-500">Publicado: {comparison.date}. Actualizado: {comparison.updated}.</p><div class="prose prose-invert mt-10 max-w-none"><h2>Criterios</h2><p>Esta comparativa usa informacion publica, documentacion oficial y caracteristicas verificables. No declara ganador absoluto ni mediciones propias cuando no se han realizado pruebas controladas.</p><table><thead><tr><th>Criterio</th>{comparison.tools.map((tool) => <th>{tool}</th>)}</tr></thead><tbody>{['Facilidad','Control','Privacidad','Compatibilidad','Precio'].map((row) => <tr><td>{row}</td>{comparison.tools.map(() => <td>Depende del caso de uso y configuracion.</td>)}</tr>)}</tbody></table><h2>Cuando elegir cada opcion</h2><p>Elige la herramienta que reduzca friccion sin comprometer seguridad, privacidad o estabilidad. En software tecnico, la mejor opcion suele ser la que entiendes y puedes mantener.</p><h2>Conclusion equilibrada</h2><p>No hay una respuesta universal. La decision debe considerar plataforma, curva de aprendizaje, soporte, politica de privacidad, coste y frecuencia de actualizaciones.</p></div></div></article></PageLayout>
+
+<PageLayout metadata={metadata}>
+  <article id="contenido" class="px-4 py-12 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.75fr_0.45fr]">
+      <div>
+        <nav class="text-sm text-slate-400"><a href={getPermalink('/comparativas')}>Comparativas</a> / {comparison.category}</nav>
+        <h1 class="mt-4 text-4xl font-black text-white sm:text-5xl">{comparison.title}</h1>
+        <p class="mt-5 text-lg leading-8 text-slate-300">{comparison.excerpt}</p>
+        <p class="mt-4 text-sm text-slate-500">Publicado: {comparison.date}. Actualizado: {comparison.updated}.</p>
+      </div>
+      <aside class="gt-card p-5">
+        <p class="text-sm font-bold text-sky-200">Video relacionado</p>
+        <h2 class="mt-2 text-xl font-black text-white">{media.youtubeTitle}</h2>
+        <div class="gt-media-frame mt-4">
+          <iframe class="gt-video" src={`https://www.youtube-nocookie.com/embed/${media.youtubeId}`} title={media.youtubeTitle} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </aside>
+    </div>
+
+    <div class="mx-auto mt-10 max-w-5xl">
+      <figure class="gt-media-frame">
+        <img src={media.image} alt={media.alt} loading="eager" />
+      </figure>
+    </div>
+
+    <div class="prose prose-invert mx-auto mt-10 max-w-4xl">
+      <h2>Criterios</h2>
+      <p>Esta comparativa usa informacion publica, documentacion oficial y caracteristicas verificables. No declara ganador absoluto ni mediciones propias cuando no se han realizado pruebas controladas.</p>
+      <p>La mejor herramienta no siempre es la mas popular. Tambien importa si puedes mantenerla, entender sus permisos, repetir su configuracion y explicar por que encaja con tu equipo o flujo de trabajo.</p>
+      <table>
+        <thead><tr><th>Criterio</th>{comparison.tools.map((tool) => <th>{tool}</th>)}</tr></thead>
+        <tbody>
+          {['Facilidad','Control','Privacidad','Compatibilidad','Precio'].map((row) => <tr><td>{row}</td>{comparison.tools.map(() => <td>Depende del caso de uso y configuracion.</td>)}</tr>)}
+        </tbody>
+      </table>
+      <h2>Cuando elegir cada opcion</h2>
+      <p>Elige la herramienta que reduzca friccion sin comprometer seguridad, privacidad o estabilidad. En software tecnico, la mejor opcion suele ser la que entiendes y puedes mantener.</p>
+      <p>Si una opcion exige mas permisos, mas cuentas conectadas o mas servicios en segundo plano, debe aportar una ventaja clara. Si no puedes explicar esa ventaja, una herramienta mas sencilla suele ser mejor.</p>
+      <h2>Conclusion equilibrada</h2>
+      <p>No hay una respuesta universal. La decision debe considerar plataforma, curva de aprendizaje, soporte, politica de privacidad, coste y frecuencia de actualizaciones.</p>
+    </div>
+  </article>
+</PageLayout>

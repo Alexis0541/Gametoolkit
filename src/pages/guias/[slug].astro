@@ -1,6 +1,7 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
 import { guides } from '~/data/gaming';
+import { getCategoryMedia } from '~/data/media';
 import { getPermalink } from '~/utils/permalinks';
 
 export function getStaticPaths() {
@@ -8,6 +9,7 @@ export function getStaticPaths() {
 }
 
 const { guide } = Astro.props;
+const media = getCategoryMedia(guide.category);
 const metadata = { title: guide.title, description: guide.excerpt, openGraph: { type: 'article' } };
 
 const contextByCategory = {
@@ -19,6 +21,13 @@ const contextByCategory = {
   privacidad: 'En privacidad, evita promesas absolutas. La meta es exponer menos datos, entender que comparte cada app y saber cuando una configuracion puede afectar latencia o acceso.',
 };
 
+const checks = [
+  'Captura el estado inicial: FPS, frametime, latencia, uso de CPU/GPU o configuracion de cuenta segun el tema.',
+  'Confirma que estas usando fuentes oficiales o ajustes documentados.',
+  'Evita instaladores, parches o optimizadores sin reputacion clara.',
+  'Si hay cuentas o datos privados, revisa que no aparezcan en capturas, escenas o registros compartidos.',
+];
+
 const steps = [
   'Define el problema con una frase concreta y anota cuando ocurre.',
   'Revisa la version de la herramienta, sistema o juego implicado.',
@@ -27,29 +36,39 @@ const steps = [
   'Mide el resultado con el mismo escenario para poder comparar.',
   'Guarda la configuracion que funciona y documenta como volver atras.',
 ];
-
-const checks = [
-  'Captura el estado inicial: FPS, frametime, latencia, uso de CPU/GPU o configuracion de cuenta segun el tema.',
-  'Confirma que estas usando fuentes oficiales o ajustes documentados.',
-  'Evita instaladores, parches o optimizadores sin reputacion clara.',
-  'Si hay cuentas o datos privados, revisa que no aparezcan en capturas, escenas o registros compartidos.',
-];
 ---
 
 <PageLayout metadata={metadata}>
   <article id="contenido" class="px-4 py-12 sm:px-6">
-    <div class="mx-auto max-w-4xl">
-      <nav class="text-sm text-slate-400"><a href={getPermalink('/guias')} class="hover:text-sky-200">Guias</a> / {guide.category}</nav>
-      <h1 class="mt-4 text-4xl font-black text-white sm:text-5xl">{guide.title}</h1>
-      <p class="mt-5 text-lg leading-8 text-slate-300">{guide.excerpt}</p>
-      <div class="mt-5 flex flex-wrap gap-2 text-sm text-slate-400">
-        <span>{guide.author}</span>
-        <span>Publicado: {guide.date}</span>
-        <span>Actualizado: {guide.updated}</span>
-        <span>{guide.readTime}</span>
+    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.78fr_0.42fr]">
+      <div>
+        <nav class="text-sm text-slate-400"><a href={getPermalink('/guias')} class="hover:text-sky-200">Guias</a> / {guide.category}</nav>
+        <h1 class="mt-4 text-4xl font-black text-white sm:text-5xl">{guide.title}</h1>
+        <p class="mt-5 text-lg leading-8 text-slate-300">{guide.excerpt}</p>
+        <div class="mt-5 flex flex-wrap gap-2 text-sm text-slate-400">
+          <span>{guide.author}</span>
+          <span>Publicado: {guide.date}</span>
+          <span>Actualizado: {guide.updated}</span>
+          <span>{guide.readTime}</span>
+        </div>
       </div>
+      <aside class="gt-card p-5">
+        <p class="text-sm font-bold text-sky-200">Video relacionado</p>
+        <h2 class="mt-2 text-xl font-black text-white">{media.youtubeTitle}</h2>
+        <div class="gt-media-frame mt-4">
+          <iframe class="gt-video" src={`https://www.youtube-nocookie.com/embed/${media.youtubeId}`} title={media.youtubeTitle} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </aside>
+    </div>
 
-      <div class="gt-quote mt-8 rounded-md p-5">
+    <div class="mx-auto mt-10 max-w-5xl">
+      <figure class="gt-media-frame">
+        <img src={media.image} alt={media.alt} loading="eager" />
+      </figure>
+    </div>
+
+    <div class="mx-auto mt-10 max-w-4xl">
+      <div class="gt-quote rounded-md p-5">
         <p class="font-bold text-white">Respuesta directa</p>
         <p class="mt-2 leading-7 text-slate-300">{contextByCategory[guide.category] || 'Esta guia ordena decisiones practicas para resolver el problema con cambios comprobables, reversibles y faciles de explicar.'}</p>
       </div>
@@ -60,6 +79,7 @@ const checks = [
           <li>Diagnostico inicial</li>
           <li>Comprobaciones previas</li>
           <li>Aplicacion paso a paso</li>
+          <li>Ejemplo practico</li>
           <li>Como comprobar resultados</li>
           <li>Cuando volver atras</li>
           <li>Preguntas frecuentes</li>
@@ -69,12 +89,17 @@ const checks = [
         <h2>Diagnostico inicial</h2>
         <p>Antes de cambiar nada, separa sintomas de causas. Un tiron puede venir de temperatura, almacenamiento, red, overlay, controlador o configuracion del juego. Un problema de seguridad puede venir de contrasenas repetidas, correos falsos, permisos excesivos o falta de autenticacion adicional.</p>
         <p>La forma mas fiable de avanzar es reducir variables. Trabaja con una sola partida, una sola escena o una sola cuenta a la vez. Si todo se modifica al mismo tiempo, cualquier mejora queda mezclada con ruido y no se puede repetir.</p>
+        <p>Piensa en esta guia como una hoja de ruta: primero observa, despues ajusta, luego comprueba. Ese orden evita caer en soluciones magicas, programas innecesarios o cambios que se sienten espectaculares pero no resuelven la causa real.</p>
 
         <h2>Comprobaciones previas</h2>
         <ul>{checks.map((check) => <li>{check}</li>)}</ul>
 
         <h2>Aplicacion paso a paso</h2>
         <ol>{steps.map((step) => <li>{step}</li>)}</ol>
+
+        <h2>Ejemplo practico</h2>
+        <p>Supongamos que el problema aparece durante una partida o directo. No empieces instalando tres herramientas nuevas. Primero reproduce el escenario durante unos minutos, anota que se ve, que se escucha y que cambia en el sistema. Despues aplica un solo ajuste, por ejemplo cerrar un overlay, cambiar una fuente de captura, revisar MFA o comprobar una temperatura concreta.</p>
+        <p>Si el ajuste mejora el comportamiento, repite la prueba. Si el problema vuelve, ya sabes que ese ajuste no era la causa completa. Si empeora, vuelve atras y conserva el registro. La calidad de una solucion depende tanto de lo que arregla como de lo facil que es explicar por que funciono.</p>
 
         <h2>Como comprobar resultados</h2>
         <p>Repite la prueba en condiciones parecidas: mismo juego, mapa o escena; misma resolucion; mismas aplicaciones abiertas; misma red cuando el tema sea latencia o streaming. En rendimiento, mira FPS promedio, 1% low y frametime. En seguridad, comprueba acceso, alertas, metodos de recuperacion y sesiones activas.</p>
@@ -110,12 +135,12 @@ const checks = [
         </details>
 
         <h2>Fuentes</h2>
-        <p>Cuando una herramienta o protocolo especifico esta implicado, prioriza su documentacion oficial, notas de version y politicas de la plataforma correspondiente.</p>
+        <p>Cuando una herramienta o protocolo especifico esta implicado, prioriza su documentacion oficial, notas de version y politicas de la plataforma correspondiente. El video incluido es material complementario: no reemplaza comprobar versiones, requisitos y configuracion en las fuentes originales.</p>
       </div>
 
       <div class="mt-10 rounded-lg border border-white/10 bg-slate-900 p-5">
         <h2 class="font-black text-white">Historial de cambios</h2>
-        <p class="mt-2 text-sm text-slate-400">{guide.updated}: publicacion inicial editorial.</p>
+        <p class="mt-2 text-sm text-slate-400">{guide.updated}: publicacion inicial editorial ampliada con imagen y video.</p>
       </div>
     </div>
   </article>

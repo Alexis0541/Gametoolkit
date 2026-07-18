@@ -1,11 +1,102 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
 import { tools } from '~/data/gaming';
+import { getCategoryMedia } from '~/data/media';
 import { getPermalink } from '~/utils/permalinks';
-export function getStaticPaths() { return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } })); }
+
+export function getStaticPaths() {
+  return tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }));
+}
+
 const { tool } = Astro.props;
+const media = getCategoryMedia(tool.category);
 const related = tools.filter((item) => item.category === tool.category && item.slug !== tool.slug).slice(0, 4);
 const metadata = { title: tool.name + ' analisis editorial', description: tool.summary, openGraph: { type: 'article' } };
 const jsonLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: tool.name, applicationCategory: tool.category, operatingSystem: tool.platform, description: tool.summary, url: tool.officialUrl };
 ---
-<PageLayout metadata={metadata}><script type="application/ld+json" set:html={JSON.stringify(jsonLd)} /><section id="contenido" class="border-b border-white/10 bg-slate-950 px-4 py-14 sm:px-6"><div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_0.36fr]"><div><nav class="text-sm text-slate-400"><a href={getPermalink('/herramientas')}>Herramientas</a> / {tool.category}</nav><h1 class="mt-4 text-4xl font-black text-white sm:text-5xl">{tool.name}</h1><p class="mt-5 text-lg leading-8 text-slate-300">{tool.summary}</p><div class="mt-5 flex flex-wrap gap-2"><span class="rounded-md border border-white/10 px-3 py-2 text-sm text-slate-300">{tool.platform}</span><span class="rounded-md border border-white/10 px-3 py-2 text-sm text-slate-300">{tool.license}</span><span class="rounded-md bg-sky-300/10 px-3 py-2 text-sm font-bold text-sky-200">{tool.label}</span></div></div><aside class="gt-card p-5"><p class="text-sm font-bold text-sky-200">Accion principal</p><a class="mt-4 inline-flex w-full justify-center rounded-md bg-sky-300 px-5 py-3 font-black text-slate-950" href={tool.officialUrl} target="_blank" rel="noopener noreferrer">Sitio oficial</a><p class="mt-4 text-xs leading-5 text-slate-400">GamingToolkit no vende directamente esta herramienta. Verifica precio, requisitos y disponibilidad en la fuente oficial.</p></aside></div></section><section class="px-4 py-12 sm:px-6"><div class="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3"><div class="gt-card p-6"><h2 class="text-2xl font-black text-white">Veredicto editorial</h2><p class="mt-3 leading-7 text-slate-300">{tool.verdict}</p></div><div class="gt-card p-6"><h2 class="text-2xl font-black text-white">Para quien es</h2><p class="mt-3 leading-7 text-slate-300">{tool.bestFor}</p></div><div class="gt-card p-6"><h2 class="text-2xl font-black text-white">Para quien no es</h2><p class="mt-3 leading-7 text-slate-300">{tool.notFor}</p></div></div></section><section class="gt-band px-4 py-12 sm:px-6"><div class="prose prose-invert mx-auto max-w-4xl"><h2>Instalacion y configuracion</h2><p>Descarga siempre desde el sitio oficial. Antes de instalar, revisa compatibilidad, permisos, componentes opcionales y cambios recientes de version. En equipos de trabajo o streaming conviene crear un punto de restauracion o registrar la configuracion anterior.</p><h2>Seguridad y privacidad</h2><p>{tool.privacy}</p><h2>Problemas comunes</h2><ul><li>Instalar desde mirrors no oficiales.</li><li>No revisar permisos, inicio automatico o integraciones.</li><li>No probar la configuracion antes de una partida o directo importante.</li></ul><h2>Fuentes oficiales</h2><ul>{tool.sources.map((source) => <li><a href={source} target="_blank" rel="noopener noreferrer">{source}</a></li>)}</ul></div></section>{related.length > 0 && <section class="px-4 py-12 sm:px-6"><div class="mx-auto max-w-7xl"><h2 class="text-3xl font-black text-white">Alternativas relacionadas</h2><div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{related.map((item) => <a class="gt-card p-5" href={getPermalink('/herramientas/' + item.slug)}><h3 class="font-black text-white">{item.name}</h3><p class="mt-2 text-sm text-slate-400">{item.summary}</p></a>)}</div></div></section>}</PageLayout>
+
+<PageLayout metadata={metadata}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <section id="contenido" class="border-b border-white/10 bg-slate-950 px-4 py-14 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_0.42fr] lg:items-center">
+      <div>
+        <nav class="text-sm text-slate-400"><a href={getPermalink('/herramientas')}>Herramientas</a> / {tool.category}</nav>
+        <h1 class="mt-4 text-4xl font-black text-white sm:text-5xl">{tool.name}</h1>
+        <p class="mt-5 text-lg leading-8 text-slate-300">{tool.summary}</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="rounded-md border border-white/10 px-3 py-2 text-sm text-slate-300">{tool.platform}</span>
+          <span class="rounded-md border border-white/10 px-3 py-2 text-sm text-slate-300">{tool.license}</span>
+          <span class="rounded-md bg-sky-300/10 px-3 py-2 text-sm font-bold text-sky-200">{tool.label}</span>
+        </div>
+      </div>
+      <aside class="gt-card p-5">
+        <p class="text-sm font-bold text-sky-200">Accion principal</p>
+        <a class="mt-4 inline-flex w-full justify-center rounded-md bg-sky-300 px-5 py-3 font-black text-slate-950" href={tool.officialUrl} target="_blank" rel="noopener noreferrer">Sitio oficial</a>
+        <p class="mt-4 text-xs leading-5 text-slate-400">GamingToolkit no vende directamente esta herramienta. Verifica precio, requisitos y disponibilidad en la fuente oficial.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="px-4 py-12 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+      <figure class="gt-media-frame">
+        <img src={media.image} alt={media.alt} loading="eager" />
+      </figure>
+      <div class="grid gap-6 lg:grid-cols-3">
+        <div class="gt-card p-6">
+          <h2 class="text-2xl font-black text-white">Veredicto editorial</h2>
+          <p class="mt-3 leading-7 text-slate-300">{tool.verdict}</p>
+        </div>
+        <div class="gt-card p-6">
+          <h2 class="text-2xl font-black text-white">Para quien es</h2>
+          <p class="mt-3 leading-7 text-slate-300">{tool.bestFor}</p>
+        </div>
+        <div class="gt-card p-6">
+          <h2 class="text-2xl font-black text-white">Para quien no es</h2>
+          <p class="mt-3 leading-7 text-slate-300">{tool.notFor}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gt-band px-4 py-12 sm:px-6">
+    <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1fr_0.85fr]">
+      <div class="prose prose-invert max-w-none">
+        <h2>Instalacion y configuracion</h2>
+        <p>Descarga siempre desde el sitio oficial. Antes de instalar, revisa compatibilidad, permisos, componentes opcionales y cambios recientes de version. En equipos de trabajo o streaming conviene crear un punto de restauracion o registrar la configuracion anterior.</p>
+        <p>Despues de instalar, abre la herramienta sin iniciar una partida importante. Revisa idioma, inicio automatico, permisos, actualizaciones, integraciones y cualquier opcion que pueda capturar pantalla, audio, ventanas o datos del sistema.</p>
+        <h2>Uso recomendado</h2>
+        <p>Empieza con una configuracion simple y documentala. Si la herramienta resuelve audio, captura o rendimiento, prueba un escenario corto, guarda capturas y registra que cambio hiciste para poder repetirlo o deshacerlo.</p>
+        <h2>Seguridad y privacidad</h2>
+        <p>{tool.privacy}</p>
+        <h2>Problemas comunes</h2>
+        <ul>
+          <li>Instalar desde mirrors no oficiales.</li>
+          <li>No revisar permisos, inicio automatico o integraciones.</li>
+          <li>No probar la configuracion antes de una partida o directo importante.</li>
+          <li>No distinguir entre una opcion util y una opcion que expone datos privados.</li>
+        </ul>
+        <h2>Fuentes oficiales</h2>
+        <ul>{tool.sources.map((source) => <li><a href={source} target="_blank" rel="noopener noreferrer">{source}</a></li>)}</ul>
+      </div>
+      <aside class="gt-card p-5">
+        <p class="text-sm font-bold text-sky-200">Video relacionado</p>
+        <h2 class="mt-2 text-2xl font-black text-white">{media.youtubeTitle}</h2>
+        <div class="gt-media-frame mt-4">
+          <iframe class="gt-video" src={`https://www.youtube-nocookie.com/embed/${media.youtubeId}`} title={media.youtubeTitle} loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="px-4 py-12 sm:px-6">
+      <div class="mx-auto max-w-7xl">
+        <h2 class="text-3xl font-black text-white">Alternativas relacionadas</h2>
+        <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {related.map((item) => <a class="gt-card p-5" href={getPermalink('/herramientas/' + item.slug)}><h3 class="font-black text-white">{item.name}</h3><p class="mt-2 text-sm text-slate-400">{item.summary}</p></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+</PageLayout>
