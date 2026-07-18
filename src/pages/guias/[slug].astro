@@ -1,7 +1,7 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
 import { guides } from '~/data/gaming';
-import { getCategoryMedia } from '~/data/media';
+import { getGuideMedia } from '~/data/media';
 import { getPermalink } from '~/utils/permalinks';
 
 export function getStaticPaths() {
@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 
 const { guide } = Astro.props;
-const media = getCategoryMedia(guide.category);
+const media = getGuideMedia(guide.slug, guide.category);
 const metadata = { title: guide.title, description: guide.excerpt, openGraph: { type: 'article' } };
 
 const contextByCategory = {

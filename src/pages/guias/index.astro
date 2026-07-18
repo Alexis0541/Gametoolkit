@@ -1,7 +1,7 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
 import { guides } from '~/data/gaming';
-import { getCategoryMedia } from '~/data/media';
+import { getGuideMedia } from '~/data/media';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = { title: 'Guias gaming', description: 'Guias practicas sobre PC gaming, streaming, rendimiento, seguridad, privacidad, redes y VPN.' };
@@ -14,7 +14,7 @@ const metadata = { title: 'Guias gaming', description: 'Guias practicas sobre PC
       <p class="mt-4 max-w-3xl text-lg leading-8 text-slate-300">Contenido editorial en espanol para resolver problemas reales sin promesas absolutas, ahora con imagenes reales y video relacionado en cada guia.</p>
       <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {guides.map((guide) => {
-          const media = getCategoryMedia(guide.category);
+          const media = getGuideMedia(guide.slug, guide.category);
           return (
             <a class="gt-card overflow-hidden hover:border-sky-300/40" href={getPermalink('/guias/' + guide.slug)}>
               <img class="h-44 w-full object-cover" src={media.image} alt={media.alt} loading="lazy" />

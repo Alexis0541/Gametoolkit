@@ -1,7 +1,7 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
 import { tools } from '~/data/gaming';
-import { getCategoryMedia } from '~/data/media';
+import { getToolMedia } from '~/data/media';
 import { getPermalink } from '~/utils/permalinks';
 
 export function getStaticPaths() {
@@ -9,7 +9,7 @@ export function getStaticPaths() {
 }
 
 const { tool } = Astro.props;
-const media = getCategoryMedia(tool.category);
+const media = getToolMedia(tool.slug, tool.category);
 const related = tools.filter((item) => item.category === tool.category && item.slug !== tool.slug).slice(0, 4);
 const metadata = { title: tool.name + ' analisis editorial', description: tool.summary, openGraph: { type: 'article' } };
 const jsonLd = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: tool.name, applicationCategory: tool.category, operatingSystem: tool.platform, description: tool.summary, url: tool.officialUrl };

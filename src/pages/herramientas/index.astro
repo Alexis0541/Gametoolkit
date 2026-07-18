@@ -1,7 +1,7 @@
 ---
 import PageLayout from '~/layouts/PageLayout.astro';
 import { tools } from '~/data/gaming';
-import { getCategoryMedia } from '~/data/media';
+import { getToolMedia } from '~/data/media';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = { title: 'Catalogo de herramientas gaming', description: 'Catalogo editorial de software para streaming, rendimiento, comunicacion, seguridad, privacidad y utilidades gaming.' };
@@ -20,7 +20,7 @@ const metadata = { title: 'Catalogo de herramientas gaming', description: 'Catal
       </div>
       <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3" data-tool-list>
         {tools.map((tool) => {
-          const media = getCategoryMedia(tool.category);
+          const media = getToolMedia(tool.slug, tool.category);
           return (
             <article class="gt-card overflow-hidden" data-tool-card data-text={(tool.name + ' ' + tool.category + ' ' + tool.summary + ' ' + tool.bestFor).toLowerCase()}>
               <img class="h-44 w-full object-cover" src={media.image} alt={media.alt} loading="lazy" />
